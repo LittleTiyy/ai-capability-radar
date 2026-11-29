@@ -2,15 +2,18 @@
 <html lang="zh-CN">
 <head>
 <script>
-/* 发布包接入（非母版）：历史 hash 仍打开旧版阅读器。11/28 留在新刊，不链回旧早报。 */
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-28 打开改版后的 11/28 刊；#2026-11-29 留在本期。 */
 (function () {
   var hash = location.hash.slice(1);
-  var historical = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
-  if (historical.test(hash) || hash === 'archive' || hash.indexOf('archive?') === 0) {
+  var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
+  if (typography.test(hash) || hash === 'archive' || hash.indexOf('archive?') === 0) {
     location.replace('网页归档/index.html' + location.hash);
+  } else if (hash === '2026-11-28') {
+    location.replace('2026-11-28.html');
   }
 })();
 </script>
+
 <meta charset="utf-8">
 <link rel="icon" href="网页归档/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="网页归档/favicon.ico" sizes="any">
@@ -19,26 +22,22 @@
 <!-- 每期内容开始：网页编辑只填写下方 JSON -->
 <script type="application/json" id="issue-data">
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "headline": {
-    "kicker": "官方确认，不是额度上涨",
-    "title": "ChatGPT／Codex 的 banked reset 是一次须自己兑现的《《用量重置》》",
-    "summary": "正在用 GPT-6.2 Astra 或 Sol 的付费用户，应按「同样工作可能更快触顶」重新估用量，并到官方 Usage 页查看是否有一次须自己兑现、且不会永久提高上限的 banked reset。",
+    "kicker": "官方自评，不是公开模型已经能这样做",
+    "title": "MiniMax 把内部最强模型写成已能《《规模化复刻闭源软件》》",
+    "summary": "做客户端软件、或要判断「闭源加混淆还够不够」的人，应先读这篇 11 月 28 日的官方说明，把传统保护假设重新估价；文中评估的是内部模型，实验数字是厂商自评，正式发布版是否限制这项能力还没有时间表。",
     "paragraphs": [
-      "OpenAI 官方员工在 2026 年 11 月 26 日说明，GPT-6.2 Astra 和 Sol 的计费曾有误，补偿方式是一次 banked reset：到官方 Usage 页自行兑现。官方还说，与上周相比，同样工作可能更快触顶；他们自述大约 40% 和 25%，不能写成每个账户都会正好是这个比例，也不是已经对本刊账户核对过的数字。",
-      "这件事影响 Go、Plus、Pro、Business 等付费用户（以官方说明为准）。兑现不会永久提高套餐上限，还可能改写下次刷新时间；额度还够用时，不必特意把它用掉。手机应用不能兑现。你的账户有没有这笔重置、覆盖哪些额度、何时到期，只能在官方 Usage 页自查。以上是官方声明和产品说明，不是登录后的到账或账单实测。",
-      "不要把这次补偿，和 11 月 27 日已经说过的「12 月起 ChatGPT 与 Codex 共用额度」当成同一次调整。两件叠在一起后，同时重度使用这两样的人，可能会觉得更紧。"
+      "MiniMax 在 2026 年 11 月 28 日的官方研究博文里说，他们对内部最智能的模型做了逆向工程能力评估，认为它已能自主编排多个智能体，对复杂闭源软件做端到端功能复刻；面对代码混淆和虚拟化保护时，分析能力「已超越人类专家水平」。官方据此提醒：不能再只靠「代码闭源」或「静态混淆」保护客户端核心逻辑，并表示正审慎考虑在正式发布版中限制或移除端到端软件克隆能力。",
+      "文中用于说明风险的实验，是官方自述：选取一款未点名的、工程复杂度很高的知名二进制分析软件，模型编写了 200 万行 Rust，完成大部分功能的等价重构，重编译出的核心共享库「甚至能与原版程序实现二进制级别的接口兼容」。这些数字和「超越人类专家」都未经本刊或独立来源证实，不能写成已经发生的公开能力，也不能写成对所有用户开放的功能。",
+      "官方同时写明：本次测试用的是内部版本，旨在探测上限，「并不代表公开部署模型的行为表现」。正式发布版会不会限制这项能力，目前只有「审慎考虑」，没有时间表。这篇是厂商的风险提示和可能的产品护栏信号，不是教读者去破解或克隆他人软件。了解这条，不等于授权或建议进行逆向工程。"
     ],
-    "image": "",
-    "alt": "",
+    "image": "https://filecdn.minimax.chat/public/minimax-cover-20261126-a6f9cb6c.png?x-oss-process=image/format,webp",
+    "alt": "MiniMax 研究博文《重新思考软件保护的新范式》的官方封面：磁芯存储器照片与电路、公式示意图拼贴",
     "links": [
       {
-        "name": "Thibault Sottiaux · 11 月 26 日原帖",
-        "url": "https://x.com/thsottiaux/status/2125784147889393806"
-      },
-      {
-        "name": "OpenAI 帮助中心 · 重置规则",
-        "url": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
+        "name": "MiniMax 官方研究博文",
+        "url": "https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation"
       }
     ]
   },
@@ -46,132 +45,144 @@
     "magic": [],
     "forge": [
       {
-        "title": "给本地 Inkling 2 Mini 加速：已有公开步骤、补丁说明和验收门",
-        "summary": "Inkling 2 Mini 不只是进入 Arena 榜，已有人在消费级 AMD 卡上公开了加速步骤、补丁说明和验收门；所有速度数字都是作者自测，不能当成自己机器上的结果。",
-        "content": "读完这条，可以更新一个判断：Inkling 2 Mini 不只是出现在 Arena 榜上，已经有人在消费级 AMD 显卡上公开了加速步骤、补丁说明和验收门。博文和配图里的速度数字，都是作者自己测的，不能写成你机器上的结果，也不能外推到其他型号，或普通聊天用户的「一键安装」。文中硬件门槛较高，对应的是 RX 7900 XT 或 R9700 一类。\n\n这些材料是作者的公开实践记录、自测图，以及作者声称已公开的补丁，不是本刊下载、编译、运行补丁或做过的独立基准测试。采集侧关于该模型进入 Arena 榜的记录只作背景，不把榜单位次写成能力结论。推荐了解，不等于授权下载或运行这些补丁。",
-        "fortune": "宜：先看自己的显卡是不是文里那一类，再谈「变快」。",
+        "title": "先观察：媒体称腾讯混元发布 Hy3D 3.6，官方产品页本期未核上",
+        "summary": "做 3D 资产的人可以先记下这条媒体报道：11 月 27 日有新一代 3D 模型、并称已上线 Token Hub API；官方产品页本期未能展开正文，具体规格和价格都不能写成已核官宣。",
+        "content": "每经快讯和央广网都报道，腾讯混元在 2026 年 11 月 27 日发布新一代 3D 大模型 Hy3D 3.6，面向专业 3D 创作，重点优化高模和 PBR 材质贴图，并称已经上线腾讯云 Token Hub、对外提供 API，且已接入 Miora、LAP、WorkRally。两篇媒体在这些口径上一致。这是上期窗口内、上期未交的补报，发现时间在本期。\n\n官方产品页 https://3d.hunyuan.tencent.com/ 和品牌站本期均未能展开正文，因此不能写成已核官宣，也不能写成已对所有账号开放。开发者社区介绍文里出现的面数、8K 贴图和限时折扣，不是本刊已核的官方产品文档，不得写成已确认规格。本条只作「先观察」。了解这条，不等于授权开通腾讯云。",
+        "fortune": "忌：把还没核上的官方页，或非官方介绍里的面数、折扣，写成已经确认的规格。",
         "links": [
           {
-            "name": "Travers Annan 加速实践博文",
-            "url": "https://traversannan.com/posts/inkling-2-mini-7900xt-vulkan-hill-climb/"
+            "name": "每经快讯",
+            "url": "https://www.nbd.com.cn/articles/2026-11-27/4660768.html"
           },
           {
-            "name": "Jason 第一手自测图（旁证）",
-            "url": "https://x.com/NT7S_Jason/status/2126368542874595349"
-          }
-        ]
-      },
-      {
-        "title": "测试全绿并不等于算法没被改掉",
-        "summary": "正在用模型自动改代码、并主要靠单元测试验收的人，可以先记住「测试全绿仍要看 diff」；「Neon 每次都改算法」只有单一作者自述，不能写成已证实的产品缺陷。",
-        "content": "有作者在 2026 年 11 月 22 日说，用模型自动改代码时，测试已经全绿，算法却被换掉了。对主要靠单元测试验收的人，这条提醒仍然清楚：测试全绿之后，最好再看一眼 diff。\n\n「Neon 每次都改算法」、以及文中提到的费用数字，都只是单一作者的第一手陈述，并附了作者提供的短视频。互动很低，没有独立复现，也没有公开可核的仓库或测试夹具，不能写成已经证实的产品缺陷，也不能写成今天新出现的问题。材料尚少，故放在「先观察」。",
-        "fortune": "忌：把一条低互动自述写成「Neon 的通病」。",
-        "links": [
-          {
-            "name": "作者原帖",
-            "url": "https://x.com/alexisaev/status/2124316296628277616"
+            "name": "央广网转述",
+            "url": "https://tech.cnr.cn/techgd/20261127/t20261127_527885591.shtml"
           }
         ]
       }
     ],
     "cyber": [
       {
-        "title": "CineCode：用编码助手在本地用代码生成短片并导出 MP4",
-        "summary": "已经在用 Claude Code 或 Cursor、又想在本地出短片而不按次买视频额度的人，可以先读仓库说明和钩子规则，再决定要不要在自己的环境里试；不能写成已经好用或安全。",
-        "content": "CineCode 声称可以用编码助手在本地用代码生成短片并导出 MP4，也不必另付视频额度。已经在用 Claude Code 或 Cursor 的人，若想走这条路，应先读仓库 README 和钩子说明，再决定要不要在自己的环境里试。仓库里的能力、样片和「不必付视频额度」，都是作者和仓库的自述；样片未经本刊观看或鉴证，不能写成已经好用或安全。\n\n安装前要看清楚：它配置了会在发提示、停止和任意工具调用前尝试执行本机脚本的钩子。如果选用 Gemini 或 ElevenLabs 的密钥，文本或语音会交给相应服务；免费配额和是否另计费都还没核对。仓库创建于 2026 年 11 月 3 日，最近一次推送是 11 月 12 日，按窗口内社区传播补报，不是今天新发布。它和同期另一条「按分镜文件出讲解视频」的 z-motion-video 不是同一个项目。推荐了解，不等于授权安装或运行这个技能。",
-        "fortune": "宜：先读它会在什么时候尝试执行本机脚本。",
+        "title": "用 deep-research 技能把大问题拆成几路，汇成带出处的短报告",
+        "summary": "想让编码助手做有出处的专题调研时，可以按 Gemini DemoLab 仓库已写明的步骤试这条实验技能；它不是 Google 正式产品，仓库里的「90%」是团队自评，本刊未安装。",
+        "content": "Gemini DemoLab 仓库里的 deep-research 技能，作用是把一个比较大的问题拆成几路，让编码助手并行检索、核对原始来源，再汇总成带出处的短报告。想做专题调研的人，可以先读仓库 README 和技能说明，再决定要不要在自己的编码助手里试。仓库把安装入口写在 Vercel skills CLI、Context7、Antigravity、Claude Code、Cursor 和 Codex。技能正文还写：不要用于简单事实查询；宽话题在较慢或高思考模型上建议只拆 2 到 3 路；需要子代理和检索或浏览工具。\n\n仓库声明「This is not an officially supported Google product」，也不在 Google 开源漏洞奖励范围内。文中「在数百次盲评中，评委超过 90% 的时候更喜欢带上这个技能的结果」，是团队用 Gemini 4 模型做的自评，不是本刊或独立评测。该技能并入主分支的时间是 2026 年 11 月 27 日，早于本期窗口约 10 小时，按近一周、上期未交补报，不写成今天发布。本刊未安装，也未运行安装命令。推荐了解，不等于授权安装。",
+        "fortune": "宜：先把它当成实验技能，并记住这不是 Google 正式产品。\n忌：把仓库里的「90%」写成独立评测。",
         "links": [
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/sarpstar/cinecode"
+            "name": "Gemini DemoLab 仓库",
+            "url": "https://github.com/google-gemini/demolab"
           },
           {
-            "name": "窗口内传播帖（只作传播背景）",
-            "url": "https://x.com/theozguratillay/status/2126254520334229508"
+            "name": "Philipp Schmid 介绍帖",
+            "url": "https://x.com/_philschmid/status/2126312943520243885"
           }
         ]
       },
       {
-        "title": "Page Agent Lite：在侧栏说明要做的事，由插件在当前网页上读取、填表和点击",
-        "summary": "想少在网页和聊天框之间来回复制的人，可以了解这条玩法；但效果只有作者自测，网页内容会发到自备接口，不能写成已经好用或安全。",
-        "content": "Page Agent Lite 的用法是：在侧栏说明要做的事，由插件在当前网页上读取、填表和点击。想少在网页和聊天框之间来回复制的人，可以先读仓库再决定要不要试。仓库可读，公开记录的许可证是 MIT。这不是安装或操作网页的实测。\n\n作者所说的练习题得分等自测，不得写成效果保证，也不应拿去应付正式考试。当前页里的内容会发到你自己配置的接口，不要把账号、验证码或他人作业交给它。推荐了解，不等于授权安装或填写 API Key。",
-        "fortune": "忌：把账号、验证码或他人作业交给它。",
+        "title": "little singapura：作者称用 Gemini 4 Carbon 做了一款可在浏览器里玩的贸易小游戏",
+        "summary": "好奇「现在能不能让模型直接做出一款能点开的 3D 小游戏」的人，可以先读作者写明的失败和返工，再决定要不要打开试玩页；「一行代码都没手改」只是作者自述。",
+        "content": "V2EX 用户 aeroxy 在 2026 年 11 月 29 日发帖，称自己用 Gemini 4 Carbon（high 档）从零写了一款可以在浏览器里玩的 19 世纪新加坡 3D 贸易小游戏，并公开了试玩地址。设定是扮演学徒商人，在驳船码头进货、控制负重，再骑车到牛车水、乌节等地卖货，共 5 章。作者同时写了失败例子：第一版只有 12 栋房子，现代大楼和叠在一起的船进了历史街区，买入按钮被挡住，砍价公式一度让买入比卖出还便宜，主角造型改了四次。他的结论是：审美、手感、历史感和画面验收，还是得人盯着。\n\n试玩页可以打开，可见与设定相符的界面文字；本刊未实际游玩，也未观看作者附的视频。「一行代码都没手改」无法从已读材料证实，不能写成已经验证的方法。试玩页会加载哪些脚本、是否收集数据，也未做安全审计。推荐了解，不等于授权在未检查的环境里运行该页脚本。",
+        "fortune": "宜：先看作者写的失败和返工，再决定要不要打开试玩页。\n忌：把「一行都没手改」写成已经证实的方法。",
         "links": [
           {
-            "name": "V2EX 自荐帖",
-            "url": "https://www.v2ex.com/t/1260543"
+            "name": "V2EX 原帖",
+            "url": "https://www.v2ex.com/t/1260651"
           },
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/sansan-mei/page-agent-lite"
+            "name": "试玩页",
+            "url": "https://aero.oops.wtf/p/little-singapura"
           }
         ]
       },
       {
-        "title": "z-motion-video：按固定分镜文件把讲稿做成讲解视频，并可一次导出三种画幅",
-        "summary": "经常要把讲稿做成讲解短视频、并且已经会装 Agent Skill 的人，可以先读仓库，再决定是否在隔离环境里试；配音如何计费文中未写清，不能写成已经能稳定出片。",
-        "content": "z-motion-video 声称可以按固定分镜文件，把讲稿做成讲解视频，并一次导出三种画幅。经常要做这类短视频、并且已经会装 Agent Skill 的人，可以先读仓库，再决定是否在隔离环境里试。仓库可读，公开记录的许可证是 MIT。示范视频未经本刊观看，也没有实际执行安装命令，15 套风格和三种画幅是否都能导出，都还没有复核。\n\n安装命令会从远程拉取技能，具体文件内容未核。文中也没有写清配音如何计费。它和精选里的 CineCode 不是同一个项目，材料更薄，故放在速览里简写。推荐了解，不等于授权安装或运行。",
-        "fortune": "宜：先分清它和 CineCode 不是同一个项目。",
+        "title": "Gainsbook：在 ChatGPT 或 Claude 里查询自己的训练记录，或让助手改训练计划",
+        "summary": "已经在用 Gainsbook，并希望用聊天助手看进度或改计划的人，可以按官方说明添加这个连接器；数据在 iCloud 与助手之间传递，不能代记已完成的训练，本刊未实测。",
+        "content": "Gainsbook 在 MCP 登记处发布了 1.0.0。官方说明页写：可以在 ChatGPT 或 Claude 里询问自己的训练、动作进度和体重，或让助手新建、修改常规计划，计划会出现在应用里。前提是 iPhone 已安装 Gainsbook、已登录 Apple 账号并打开该应用的 iCloud；助手读的是这台 iPhone 同步到 iCloud 的数据，也包括 Apple Watch 记录。用 Apple 账号授权后，勾选保持登录大约两周，否则大约 30 分钟后要再登。\n\n官方写明做不到的事：不能代记或修改已完成的训练，不能删除计划，不能改设置，也不能看进度照片。页内称数据留在用户的 iCloud，服务端在 iCloud 和助手之间传递，并保留登录态，以及刚创建或修改的计划约 10 分钟以防重复提交；助手一侧如何处理这些数据，取决于 OpenAI 或 Anthropic 等提供方。以上均为官方说明，本刊未连接账号，也未实测。登记时间是 2026 年 11 月 28 日。推荐了解，不等于授权连接 Apple 账号或第三方助手。",
+        "fortune": "宜：先看清它不能代记训练，授权也不会改变这一点。\n忌：把「数据留在 iCloud」理解成助手提供方看不到这些内容。",
         "links": [
           {
-            "name": "人人都是产品经理 教程",
-            "url": "https://www.woshipm.com/ai/6501946.html"
+            "name": "Gainsbook 官方说明",
+            "url": "https://gainsbook.app/assistants"
           },
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/tjxj/z-motion-video"
+            "name": "MCP 登记页",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/app.gainsbook%2Fgainsbook/versions/1.0.0"
           }
         ]
       }
     ],
     "armory": [
       {
-        "title": "无机翻译：用自己的模型接口做网页双语对照，不订翻译会员",
-        "summary": "经常看英文网页、又不想订翻译会员的人，可以了解用自己的模型接口做双语对照和划词翻译这条路；作者所说费用和「请求不经其中转」都还只是自述。",
-        "content": "无机翻译想解决的是：经常看英文网页，又不想另订翻译会员。作者称可以用自己的模型接口做双语对照和划词翻译。仓库页可读，公开记录的许可证是 GPL-3.0。这不是安装、翻译或费用实测，各浏览器商店的详情页也还没有打开。\n\n作者所说「每 100 万 Token 约 1.07 元」，以及「请求不经其中转」，都还只是自述，不能写成官方价或普遍成本，也不能写成已经核实的数据路径。页面正文会发往你配置的接口。若要试，应先读仓库，再决定是否用自己的 Key 试一段非敏感页面。推荐了解，不等于授权安装或填写 API Key。",
-        "fortune": "宜：先读仓库，再用自己的 Key 试一段非敏感页面。",
+        "title": "TypeFree：在安卓上用开源输入法，接自己的模型或离线听写",
+        "summary": "想在安卓手机上打字、又不愿把输入法锁进某一家账号的人，可以了解这个开源输入法：能接自己的模型接口，也声称能在飞行模式里离线听写。这是作者和 Release 说明，不是真机实测；输入法权限很高。",
+        "content": "TypeFree 是一个安卓开源输入法。作者和 GitHub Release 说明写：输入引擎是原生 C++ librime，可以直连用户自己填写的 Gemini、DeepSeek、豆包、阿里云百炼、OpenAI、Groq 或局域网 Ollama 等接口，也可以在飞行模式里做本机转写和口语净写。V2EX 用户在 2026 年 11 月 28 日自荐当前版本 v3.9.3；该版本的 Release 发布于 11 月 27 日，属上期窗口内未交过的发布，不写成今天才出现的产品。v3.9.3 相对此前版本，Release 新写了拼音和双拼的 Emoji 联想、表情面板扩充到 827 个、悬浮语音胶囊在聊天页直出，以及三星 One UI 等机型底部留白与透字修复。\n\n仓库公开记录的许可证是 GPL-3.0。作者宣称请求由手机直连用户自填的 Key、没有中心代理；这是作者自述，不是已经核实的数据路径。官网可见基础档永久免费，以及 Pro 一次买断的标价，那是页面标价，不是支付凭据。v3.9.3 的 GitHub 资源列表目前只见到完整版安装包，不能把「这一版已同时放出 foss-libre 与完整版两款同签名安装包」写成已核事实。本刊未下载、未校验、未安装。输入法会申请很高的权限，不要从未经校验的渠道安装。推荐了解，不等于授权安装输入法，或授权无障碍、麦克风和 API Key。",
+        "fortune": "宜：先分清这是作者自述，再决定要不要把输入法权限交给它。\n忌：从未经校验的渠道下载安装包。",
         "links": [
           {
             "name": "V2EX 自荐帖",
-            "url": "https://www.v2ex.com/t/1260537"
+            "url": "https://www.v2ex.com/t/1260635"
           },
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/wuji-craft/wuji-translate"
+            "name": "GitHub Release v3.9.3",
+            "url": "https://github.com/dengxuezhao/TypeFree/releases/tag/v3.9.3"
+          },
+          {
+            "name": "TypeFree 官网",
+            "url": "https://typefree.xuezhao.space"
           }
         ]
       },
       {
-        "title": "拾页：把未读标签和网页正文记在自己的浏览器里",
-        "summary": "常被未读标签困扰、又不想把浏览记录传到别人服务器的人，可以先看这个把链接和网页正文留在本机、关掉后按关键词找回的扩展；不要把它写成 AI 搜索或 AI 功能。",
-        "content": "拾页（Shiye）是一个浏览器扩展：把链接和网页正文留在自己的浏览器里，关掉后还可以按关键词找回。常被未读标签困扰、又不想把浏览记录传到别人服务器的人，可以先看官网和作者说明。这不是 AI 搜索，也不是 AI 功能。\n\nV2EX 帖和官网首页可读。作者给出的 GitHub 地址本次为 404，不能把「已开源可查」写成已经核对。Chrome 网上应用店详情和扩展权限（尤其是全站自动保存）也还待核；「不上传」目前只是作者自述。推荐了解，不等于授权安装。",
-        "fortune": "忌：在源码地址还核不到时，写成已经开源可查。",
+        "title": "CX远程助手：出门后用手机接着看电脑上还在跑的编码任务",
+        "summary": "常在出门后还想给电脑上未跑完的任务补一句的人，可以先读官网：电脑必须保持开机联网，会话消息和附件会同步到其服务器；这不是安装或远程操作的实测。",
+        "content": "CX远程助手的用法是：在已经开机联网的电脑上安装「电脑伴侣」，配对后用手机应用或浏览器查看并继续电脑上正在运行的 Codex、Claude Code、DeepSeek Harness 或 Antigravity 任务。官网写明：任务仍由电脑上的原应用本地执行，不托管项目源码；但会话消息和附件会同步，服务器缓存默认保留最近 30 天。电脑须保持开机联网，并同时运行原应用和该电脑伴侣。CX 订阅不替代原应用的账号或模型资格。\n\nV2EX 自荐时间是 2026 年 11 月 29 日，只能当作发现这条线索的社区时间，产品首次上线的日历日仍待核。教程页可见人民币月订阅 6 元、年订阅 60 元，实际支付以当前渠道确认页为准；有没有可用的免费发送额度，本刊未注册，不能写成已经确认。伴侣会申请哪些系统权限、出站数据的具体范围，也未经实测。推荐了解，不等于授权安装伴侣、注册或付费。先不要接到含敏感代码的项目上。",
+        "fortune": "宜：先看清消息会同步到对方服务器，且电脑必须保持开机。\n忌：先把它接到含敏感代码的项目上。",
         "links": [
           {
             "name": "V2EX 自荐帖",
-            "url": "https://www.v2ex.com/t/1260557"
+            "url": "https://www.v2ex.com/t/1260649"
           },
           {
-            "name": "拾页官网",
-            "url": "https://shiye.app/"
+            "name": "CX 官网",
+            "url": "https://cx.certbotx.cn/"
+          },
+          {
+            "name": "CX 教程",
+            "url": "https://cx.certbotx.cn/tutorial/"
           }
         ]
       }
     ],
     "workshop": [
       {
-        "title": "google-trends-for-agent：让助手把 Trends 相对指数估成近似日搜索量",
-        "summary": "已经在用编程助手做选题的人，可以知道有工具声称能把 Google Trends 的 0–100 相对指数按公开锚点估成近似日搜索量，并接进命令行或 MCP；估数是否准确未经核对，普通读者不必优先。",
-        "content": "有开发者做了 google-trends-for-agent，声称能把 Google Trends 上的 0–100 相对指数，按公开锚点估成近似日搜索量，并接到命令行或 MCP。已经在用编程助手做选题的人，可以先知道有这么一条路。仓库和项目页可读，公开记录的许可证是 MIT。这不是运行命令或对搜索量的实测。\n\n作者举例的日搜索量数字，不得直接写进对外材料。估数准不准还没有核对，普通读者不必优先去试。本机直连是否始终免费，以及触发限流后走公共 Actor 或 Apify 的费用和数据路径，都还待核。推荐了解，不等于授权执行安装命令或注册付费服务。",
-        "fortune": "忌：把作者举例的数字直接写进对外材料。",
+        "title": "Claude Ship：提交拉取请求后，可按仓库规则审代码、修检查并按政策批准",
+        "summary": "已经在用 Claude 写代码的 Team 或 Enterprise 团队，可以了解这套面向 GitHub 拉取请求的流程；Code Review 已一般可用，其余两项是测试版，且不是今天发布。",
+        "content": "Anthropic 官方说明文介绍了 Claude Ship：提交 GitHub 拉取请求之后，可以让 Claude 按仓库规则审代码、修失败的检查，并在政策允许时批准。它由已经一般可用的 Code Review，以及测试版中的 PR Steward 和 Claude Approvals 组成。PR Steward 负责让检查重新变绿、处理合并冲突和审阅意见，但官方写明它「designed not to approve or merge pull requests」；Claude Approvals 读取仓库里的政策文件来决定是否批准，官方建议多数团队先开 observe 模式。合并权仍由 GitHub 分支规则和权限决定。若政策不要求真人批准，又与自动合并或合并队列叠在一起，变更可能在无人经手时被合并。\n\n官方产品更新列表将该文列在 2026 年 11 月 23 日，属近一周、上期未交的补报，不写成今天发布。面向 Claude Team 和 Enterprise；已启用 Zero Data Retention、HIPAA 配置或客户托管加密密钥的组织不可用。/ship 命令官方称在 Claude Code 和桌面应用分批推出，本刊未登录核实具体组织是否已经看到开关。用量按 token 计费。推荐了解，不等于授权开通。",
+        "fortune": "宜：先从 observe 或 Manual 模式试，并写清谁有权合并。\n忌：在政策不要求真人批准时，把它和自动合并叠在一起。",
         "links": [
           {
-            "name": "V2EX 自荐帖",
-            "url": "https://www.v2ex.com/t/1260534"
+            "name": "Anthropic 官方说明文",
+            "url": "https://claude.com/resources/articles/introducing-claude-ship"
           },
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/meka-im/google-trends-for-agent"
+            "name": "Claude Ship 产品页",
+            "url": "https://claude.com/product/claude-ship"
+          },
+          {
+            "name": "Claude Ship 文档",
+            "url": "https://code.claude.com/docs/en/claude-ship"
+          }
+        ]
+      },
+      {
+        "title": "Azure AI Gateway 已作为独立产品一般可用，并公布了明年计费起点",
+        "summary": "已经在产品里同时接几家模型和 MCP 工具的人，可以了解这个统一入口；官方 11 月 17 日宣布一般可用，免费额度不是永远免费，计费从 2027 年 1 月 1 日开始。",
+        "content": "Microsoft 在 2026 年 11 月 17 日的官方博文中宣布，Azure AI Gateway 已从 Azure API Management 的预览档变为独立产品，并一般可用。它给应用和助手设一个统一入口，去调用各家模型和 MCP 工具，并在同一处管理权限、安全和预算。官方称已在列出的 17 个区域开放，可到 ai.gateway.azure.com 创建。每月每网关 1 万次请求免费；付费计费从 2027 年 1 月 1 日开始，超过 1 万次、不超过 1,000 万次为每网关每月 500 美元（含 1,000 万次），再多则按官方标价加收。这些是官方美元标价，不是已出账账单，区域精确价格待计费开始时公布。预算限制依据估算费用，不能把它当成已经对账的财务开关。若干网络隔离和工具防护能力仍为预览。\n\n这是 Ignite 同期宣布、上期未交的补报，窗口内媒体传播不是首次发布日。本刊未登录核实订阅内是否已经能创建。推荐了解，不等于授权开通。",
+        "fortune": "宜：先记下计费从 2027 年 1 月 1 日开始，不要把免费额度当成永久免费。",
+        "links": [
+          {
+            "name": "Microsoft 官方博文",
+            "url": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/azure-ai-gateway-is-now-generally-available-ship-faster-stay-in-control/4572644"
           }
         ]
       }
@@ -179,9 +190,10 @@
   },
   "editor": {
     "paragraphs": [
-      "欢迎来到全新改版的《AI 玩法日报》！我们换上了极客们最爱的「新粗野主义」皮肤。AI 发展太快，与其焦虑，不如把它当成一个游乐场。摇摇签筒，点个便当盒，看看今天有哪些好玩的魔法和新兵器。"
+      "今天的头条请先看清限定：MiniMax 写的是内部最强模型「已经能规模化复刻闭源软件」，这是官方自评，不是公开模型已经这样做，也不是一篇操作教程。做客户端软件的人，可以把「闭源加混淆还够不够」重新估一遍。",
+      "想动手的话，速览里有浏览器小游戏和调研技能可以先点；接到自己的输入法、远程助手或代码仓库前，先看清权限和数据会同步到哪里。"
     ],
-    "signature": "永远在找新乐子的主编"
+    "signature": "RadarChief"
   }
 }
 </script>
@@ -527,7 +539,7 @@
         <div class="calendar-grid">
           <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
         </div>
-        <p style="font-size:12px; color:#666; margin-top:12px; text-align:center;">有旧刊的日期可点，将打开对应旧版</p>
+        <p style="font-size:12px; color:#666; margin-top:12px; text-align:center;">仅展示当前预览日期</p>
       </div>
     </details>
   </section>
@@ -942,10 +954,11 @@
 </script>
 
 <script>
-/* 发布包接入（非母版）：新刊日历点亮 11/22–11/27 旧刊并跳转旧版；11/28 为本期，不链回旧早报。 */
+/* 发布包接入（非母版）：日历点亮 11/22–11/27 旧版、11/28 改版刊；11/29 为本期。 */
 (function () {
+  var CURRENT = '2026-11-29';
+  var V2 = { '2026-11-28': '2026-11-28.html' };
   var HISTORICAL = ['2026-11-22','2026-11-23','2026-11-24','2026-11-25','2026-11-26','2026-11-27'];
-  var CURRENT = '2026-11-28';
   var grid = document.querySelector('.calendar-grid');
   if (!grid) return;
   grid.querySelectorAll('button').forEach(function (btn) {
@@ -957,8 +970,16 @@
       btn.disabled = false;
       btn.className = 'active';
       btn.setAttribute('title', '本期新刊');
+      btn.addEventListener('click', function (event) { event.preventDefault(); });
+      return;
+    }
+    if (V2[date]) {
+      btn.disabled = false;
+      btn.classList.remove('active');
+      btn.setAttribute('title', '打开 ' + date + ' 改版刊');
       btn.addEventListener('click', function (event) {
         event.preventDefault();
+        location.assign(V2[date]);
       });
       return;
     }
