@@ -2,13 +2,15 @@
 <html lang="zh-CN">
 <head>
 <script>
-/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29 回到本期首页；#2026-11-28 留在本页。 */
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29 打开 11/29 改版刊；#2026-11-30 回到本期首页；#2026-11-28 留在本页。 */
 (function () {
   var hash = location.hash.slice(1);
   var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
   if (typography.test(hash) || hash === 'archive' || hash.indexOf('archive?') === 0) {
     location.replace('网页归档/index.html' + location.hash);
   } else if (hash === '2026-11-29') {
+    location.replace('2026-11-29.html');
+  } else if (hash === '2026-11-30') {
     location.replace('index.html');
   }
 })();
@@ -944,10 +946,10 @@
 </script>
 
 <script>
-/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可回 11/29 本期，或打开 11/22–11/27 旧版。 */
+/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可回 11/30 本期，或打开 11/29 改版刊与 11/22–11/27 旧版。 */
 (function () {
   var CURRENT = '2026-11-28';
-  var V2 = { '2026-11-29': 'index.html' };
+  var V2 = { '2026-11-29': '2026-11-29.html', '2026-11-30': 'index.html' };
   var HISTORICAL = ['2026-11-22','2026-11-23','2026-11-24','2026-11-25','2026-11-26','2026-11-27'];
   var grid = document.querySelector('.calendar-grid');
   if (!grid) return;
@@ -966,7 +968,7 @@
     if (V2[date]) {
       btn.disabled = false;
       btn.classList.remove('active');
-      btn.setAttribute('title', '打开本期 ' + date);
+      btn.setAttribute('title', '打开 ' + date + ' 改版刊');
       btn.addEventListener('click', function (event) {
         event.preventDefault();
         location.assign(V2[date]);
