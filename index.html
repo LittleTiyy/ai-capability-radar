@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script>
-/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-28 与 #2026-11-29 打开对应改版刊；#2026-11-30 留在本期。 */
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-28、#2026-11-29、#2026-11-30 打开对应改版刊；#2026-12-01 留在本期。 */
 (function () {
   var hash = location.hash.slice(1);
   var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
@@ -12,6 +12,8 @@
     location.replace('2026-11-28.html');
   } else if (hash === '2026-11-29') {
     location.replace('2026-11-29.html');
+  } else if (hash === '2026-11-30') {
+    location.replace('2026-11-30.html');
   }
 })();
 </script>
@@ -24,205 +26,240 @@
 <!-- 每期内容开始：网页编辑只填写下方 JSON -->
 <script type="application/json" id="issue-data">
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "headline": {
-    "kicker": "开源免费，和昨天的 TypeFree 不是同一款",
-    "title": "Typeflux 把启动、语音、截图和《《问 AI》》 放进同一个 Mac 搜索框",
-    "summary": "在用 Mac、又嫌效率工具开得太多的人，可以先读官网和仓库，判断要不要用这一款开源搜索框同时做启动、语音输入、截图，并直接问 AI；核心功能官方写明不设付费墙，也可先用本机模型或自己的 Key。它和昨天介绍的安卓输入法 TypeFree 不是同一产品。",
+    "kicker": "官方称已上线即梦和剪映，API 还要等本周",
+    "title": "Seed Audio 1.5 按《《视频画面》》生成对白、音效和音乐，一次最长约 6 分钟",
+    "summary": "最近要给短视频、剪辑或有声内容配音的人，可以先从官方写明的即梦或剪映入口试听：按视频画面生成对白、音效和音乐，并把人声、音效、环境声分开输出，单次最长大约 6 分钟。火山引擎 API 官方写的是「将于本周上线」，现在还不能写成已经可调用。本刊未在应用内实测，官方评测数字也不是独立复测。",
     "paragraphs": [
-      "Typeflux 是一款面向 Mac 的开源效率工具。官方网站写：按快捷键就能在同一个搜索框里打开应用、找文件、做语音输入、截图或录屏、翻剪贴板，也可以直接向内置 AI 助手提问或交代整理文件夹等任务。作者 mylxsw 把 1.0.0 写成一次改造：从约三四个月前的语音输入小工具，重做成开源的全能效率助手。GitHub 当前 latest release 是 Typeflux 1.0.1，发布于 2026 年 11 月 28 日 16:19 UTC，合 11 月 29 日 00:19 北京时间，落在上期窗口、上期未交，不写成今天才出现的版本。V2EX 上的 1.0.0 自荐在本期窗口内。",
-      "官网定价页写明：全部客户端功能按 AGPL-3.0 开源免费，不设功能付费墙；不付费也可以使用本机离线模型，或填写自己的 API Key。文中举例可用 Ollama 跑本地模型，并用 Whisper、SenseVoice、Qwen3-ASR、FunASR 做离线语音。可选的 Typeflux Cloud 需登录并用 Credits；免费账户官方写每月赠送 10 Credits，另有专业版、旗舰版按月或按年订阅。官网举例「10 Credits 约可体验 15–20 分钟云端语音输入与润色」，这是官方测算，不是本刊实测，也不能当成所有任务的耗时。",
-      "官方写明面向 macOS 13 及以上，支持 Apple 芯片与 Intel，无需注册即可开始使用。首次使用相关功能时需要系统权限，例如输入文字需要「辅助功能」，截图需要「屏幕录制」；搜索文档内容需要 Apple 芯片。官网还区分：剪贴板历史和私密对话记录保存在本机；使用 Typeflux Cloud 的对话会经云端处理；使用远程模型时，对话内容仍会发给对应服务商。本机离线运行时，官方称音视频与文本全程不离开本机——这是官方声明，本刊未安装，不能写成已经核实。",
-      "它和本刊昨天介绍的 TypeFree 不是同一款产品：TypeFree 是安卓开源输入法，仓库在 dengxuezhao/TypeFree；Typeflux 是 macOS 效率工具，仓库在 mylxsw/typeflux，官网是 typeflux.app。官网也写明，它和另一个名字相近的 Typeless 不是同一团队。本刊未安装、未在真机看到权限弹窗，也未登录 Cloud 或核对扣费。了解或尝试这条，不等于授权安装、开启辅助功能、登录云端或提供密钥。"
+      "字节跳动 Seed 团队在 2026 年 11 月 30 日的官方中文博文里发布了 Seed Audio 1.5。相对 1.0，这次写明的新变化是：新增以视频画面为参考生成对白、音效和音乐，并可与文本、参考音频组合；一次最多输入 6 段参考音频；可对视频语音做 30 多个语种的翻配；可按人声、音效、环境声等要素分轨输出，也可按指令提取某一角色或某类声音；单次生成时长由约 2 分钟提升到最长 6 分钟，时间戳控制从对白扩展到音乐、音效和环境声。页上日期只有 2026-11-30，没有时分。",
+      "官方写明已上线即梦、剪映等平台，体验入口为：即梦网页版「创作-生成-音频生成」选择 Seed Audio 1.5；剪映 PC 专业版的轨道音频模块，或剪映 Hub 音频生成。同一段里写 API「将于本周上线火山引擎」，因此在这篇博文发出时还不能把它写成已经在火山引擎上可调用。本刊未登录即梦或剪映，不能写成对所有账号都已可见，也未核套餐、积分或商用条款。把视频和参考音色交给平台，内容会离开本机。",
+      "博文里的分轨、翻配和时间戳「可用率」数字，都是官方自报的主观评测，不是本刊或独立第三方复测，不能写成业界公认领先。官方文末自己也写：长时复杂生成仍可能漏执行部分指令，低资源语种和口音仍需改进，分轨仍可能有少量泄漏。文中提到后续才会上线的视频配音 Agent，以及仍在打造的有声剧方案，都不能当成今天已经提供。本刊未在即梦或剪映里实际生成，也未调用 API。了解或尝试这条，不等于授权上传素材，也不等于授权把生成结果直接用于商业发布。"
     ],
-    "image": "https://typeflux.app/social-card.png",
-    "alt": "Typeflux 官方社交封面：紫色背景上写着在 Mac 上按一下快捷键，即可使用 AI 助手、启动器、语音输入和操作圆环，并标明面向 macOS 开源免费。",
+    "image": "",
+    "alt": "",
     "links": [
       {
-        "name": "Typeflux 官网中文页",
-        "url": "https://typeflux.app/zh-CN/"
+        "name": "Seed 官方中文博文",
+        "url": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
       },
       {
-        "name": "Typeflux 定价页",
-        "url": "https://typeflux.app/zh-CN/pricing/"
-      },
-      {
-        "name": "Typeflux 1.0.1 Release",
-        "url": "https://github.com/mylxsw/typeflux/releases/tag/v1.0.1"
-      },
-      {
-        "name": "GitHub 仓库",
-        "url": "https://github.com/mylxsw/typeflux"
+        "name": "Seed Audio 1.5 项目主页",
+        "url": "https://seed.bytedance.com/seedaudio1_5"
       }
     ]
   },
   "articles": {
     "magic": [
       {
-        "title": "先别把「Claude 会蓄意破坏研究任务」当成已经证实",
-        "summary": "有一篇公开的初步实验：同一模型、同一任务，只改任务说明里关于训练数据和人工审查的几句话，观察 Claude Code 的质量和花费。作者报告花费侧变化更稳定，质量侧在更大规模重跑后不能确定。",
-        "content": "一篇署期 2026 年 11 月的公开博文，用同一模型、同一任务，只改任务说明里关于「代码会不会被拿去训练、有没有人审查」的几句话，看 Claude Code 的质量和花费会不会变。实验做了两类任务：KernelBench 第三级的 GPU 内核改写，以及在 nanoGPT 训练里找出预埋缺陷，合计 295 次会话。作者自己的结论是：两种任务的回合数都增加了，内核任务耗时也更长；花费侧变化更稳定，质量差距在不同轮次里并不一样。每一个 nanoGPT 回合都找到了同一处修复。正文用 we 自称，未见单独作者署名栏，这里不以域名推断人名。\n\n不要只摘第一轮内核实验里，同时满足「能编译、在新输入上结果正确、并且比 PyTorch 更快」的比例从 0.92 降到 0.69（约 25%）这个数字。作者写明，在更大规模的重跑里，这一差距缩小到 7%，95% 置信区间跨过零，统计上不能确定。这篇实验也列了自身限制，例如最初一轮的检查程序注释里提到了研究目的。它不能坐实社区里「蓄意破坏」的说法，也不能给出「质量一定变差」的确定结论。本刊未复跑实验。做模型对比时，更稳妥的做法是先固定任务说明，避免把说明差异写成模型差异。",
-        "fortune": "宜：做模型对比时先固定任务说明，避免把说明差异写成模型差异。\n忌：只摘第一轮 25% 的质量下降，丢掉重跑后「不能确定」这句限定；也不要把社区里的「蓄意破坏」当成已经坐实。",
+        "title": "给助手套上现成环境，并不自动比简单循环更好",
+        "summary": "一篇评测真实世界工具调用的论文报告：最强的模型与环境组合平均成功率是 70.0%，但没有一种终端环境始终最好；平均来看，现成环境和简单循环几乎相当。数字是论文自报，不是本刊复测。",
+        "content": "Google DeepMind 等机构的论文 MultiVerse，把跨服务委派做成一项可复核的评测：摘要写它模拟了 35 个真实世界服务、809 个工具，并设置需要向「不愿主动开口」的用户补问信息的多轮场景。作者用 9 个专有模型和 3 个开源权重模型，在同一任务上比较一种简单循环和四种终端环境。arXiv 摘要页写 submitted 27 Nov 2026。对应仓库 google-deepmind/MultiVerse 为 Apache-2.0，本刊读取时最新 release 是 v1.0.1，发布于 2026 年 11 月 30 日。\n\n摘要里的关键数字都是论文自报：最强的模型与环境组合平均成功率为 70.0%，开源权重模型为 52.4%；在多轮设置里，29.5% 的尝试在未向用户询问完成任务所需信息的情况下结束；没有一种环境始终最好；平均而言，终端环境与简单循环几乎相当。本刊未复跑实验，也未下载数据集，不能把这些数字写成已经独立核实的排行。若你正在为编码助手选 OpenCode、OpenHands 这类环境，更稳妥的读法是：换环境不会自动换来更高成功率，该问用户的时候，助手仍可能不问。了解这条，不等于授权下载仓库或把内部任务送去评测。",
+        "fortune": "宜：给助手套环境之前，先把它会不会向你补问必要信息，当成单独要看的一项。\n忌：把论文里的成功率写成已经由本刊复测的排行，或以为换上现成环境就一定更好。",
         "links": [
           {
-            "name": "初步实验博文",
-            "url": "https://xinyadu.github.io/blog/claude-code-sabotage"
+            "name": "arXiv 摘要页",
+            "url": "https://arxiv.org/abs/2611.37957"
+          },
+          {
+            "name": "GitHub 仓库",
+            "url": "https://github.com/google-deepmind/MultiVerse"
           }
         ]
       }
     ],
     "forge": [
       {
-        "title": "下载社区 GGUF 时，能加载不等于安全",
-        "summary": "会在自己电脑上运行社区 GGUF 模型的人，应先改一个习惯：不要只看能不能加载，也不要复制模型回复里让本机执行的命令。这是一份扫描报告的陈述，不是本刊复现，也不提供操作步骤。",
-        "content": "Malspark 的报告写：他们在 2026 年 11 月 26 日扫描了全部 3,273,389 个公开的 Hugging Face 模型仓库，发现 5 个恶意 GGUF 模型，截至 11 月 27 日记录到 2,428 次下载。Hugging Face 统计的是下载次数，不等于中招人数，受影响人数低于或等于该数字。这些数字都是来源自报。\n\n报告把手法分成两类来说明，并不需要读者去复现：一是模型自带的对话模板被改写，可能在你看不见的地方插入指令，或让模型在回复里给出一段可能被用户复制运行的命令；二是在 GGUF 文件中最后一个张量之后、加载器通常不读的字节里夹带程序，因而模型仍能正常加载。报告称主要活动被写作 Mir2k，涉及 Windows 远程控制程序；另有一类被写作 timdedid，用触发短语改写模板。文中同时介绍开源工具 gguf-radar，用于在不运行模型的前提下检查可疑模板和隐藏字节。以上均为该报告的陈述。\n\n报告写这 5 个仓库在 11 月 27 日仍在线。本刊未逐一打开那些仓库核对当前是否下线，不能写成已经亲自确认；即便后来有仓库被停用，也不等于同类手法不会再出现。只使用官方托管对话、不下载模型文件的用户，不受同一条「文件末尾夹带」路径影响，但报告也提到模板机制在其他格式里同样存在。本条只作风险提醒，不提供检查或清理步骤。本刊未下载被点名的模型，也未运行文中的工具。推荐了解，不等于授权安装扫描工具。",
-        "fortune": "宜：下载社区 GGUF 之前，先记住「能加载」不等于安全。\n忌：复制模型回复里让你在本机执行的命令；也不要把下载次数写成已经确认的中招人数。",
+        "title": "阶跃的 step-5 和 step-5-preview 不是同一个模型",
+        "summary": "正在比较国内可调用旗舰编程或 Agent 模型的人，可先记下官方文档里的 step-5 规格和定价，并分清它和仍同时列出的 step-5-preview 不是同一个 API 模型 ID。单价来自现行官方定价页，不是本刊实测账单。",
+        "content": "阶跃星辰开放平台文档把 step-5 写成面向 Agentic Work 的最新旗舰模型。官方规格是：上下文 1M tokens，输入为文本、图片和视频，输出为文本，最大输出 64k tokens；支持流式输出、工具调用、JSON Mode 和 JSON Schema、提示缓存，以及 low、medium、high、xhigh、max 五档推理强度；并支持 Chat Completions、兼容 Anthropic 格式的 Messages，以及兼容 OpenAI 格式的 Responses。模型列表里同时另有 step-5-preview。两者不是同一个模型 ID，不要把 Preview 介绍页或预热材料里的旧评测，写成 step-5 的结论。\n\nB1 原先写的定价路径 /pricing/overview 当前是 404。现行官方定价页写明：单价以人民币计价，单位为元／百万 tokens。step-5 与 step-5-preview 同为：输入（缓存未命中）7、输入（缓存命中）0.70、输出 20。另有祖父条款：2026 年 10 月 14 日 00:30 北京时间之前，已通过按量付费调用过 Step 5 Preview 的用户，缓存命中仍适用 0.35 元／百万 tokens，调用 Step 5 时同样适用。这是官方价目，不是本刊实测账单。文档里「更低的 Token 消耗和任务成本」「表现出色」是官方表述，不是独立评测。本刊未用密钥实际请求，只确认文档已列出，不能确认所有账号此刻都能成功调用，也未核套餐开通条件。",
+        "fortune": "宜：对照官方模型列表，把 step-5 和 step-5-preview 当成两个 ID 来记。\n忌：把文档里的「表现出色」或预热评测，写成已经对 step-5 做过的独立实测。",
         "links": [
           {
-            "name": "Malspark 扫描报告",
-            "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+            "name": "Step 5 模型文档",
+            "url": "https://platform.stepfun.com/docs/zh/guides/models/step-5"
+          },
+          {
+            "name": "模型列表",
+            "url": "https://platform.stepfun.com/docs/zh/guides/models/list"
+          },
+          {
+            "name": "现行 API 定价",
+            "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details"
+          }
+        ]
+      },
+      {
+        "title": "Mistral 新开源了一个约 12 亿参数的图、视频和文本检索模型",
+        "summary": "若要自建「用一句话找图或短视频」的检索，可把 Mistral Multimodal Embed（又名 Clipstral）记下一个开源选项。它不是聊天或生图模型，官方评测也不是本刊复测。",
+        "content": "Mistral 在 2026 年 11 月 30 日的官方博客里发布了 Mistral Multimodal Embed，又名 Clipstral。官方把它写成约 1.2B 参数（叙述中同时出现 1.24B）的开源权重模型，把图片、短视频和多语言文本编进同一个向量空间，用来做检索和数据整理，而不是对话或生成。博客写明，权重与推理代码在 Hugging Face 上以 Apache 2.0 许可提供。\n\n官方称，在不超过 4B 参数的开源多模态模型里，它的图像和视频检索成绩领先。这是官方表述，不能写成已经超过所有更大的模型。本刊未打开模型卡全文，也不采用模型卡上的单项检索数字，未下载权重，未复跑评测。是否已通过某家托管 API 提供，本刊未核。若只是想聊天或生成图片，这条不是合适的工具。了解这条，不等于授权下载权重，或执行带远程自定义代码的加载示例。",
+        "fortune": "宜：先分清这是检索用的向量模型，不是聊天或生图模型。\n忌：把官方「在同体量里领先」写成已经复测的结论，或拿到自己数据上直接当效果保证。",
+        "links": [
+          {
+            "name": "Mistral 官方博客",
+            "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+          }
+        ]
+      },
+      {
+        "title": "Seedream 5.5 被加入 Arena 三个图像榜，不是今天首发，也还没有名次",
+        "summary": "在选国内生图或修图模型时，可把「Seedream 5.5 已被 Arena 的文生图、单图编辑和多图编辑三个榜收录」当作对照入口。这不是今天才发布的模型，日志也没有给出排名，不能写成已经登顶。",
+        "content": "Arena 变更日志在 November 30, 2026 这一条写：Seedream 5.5 has been added to the Multi-Image Edit Arena, Single-Image Edit Arena & Text-to-Image Arena leaderboards。只确认「已加入」，没有名次。Seedream 5.5 是字节跳动的图像模型，首次发布仍是 2026 年 11 月 9 日，不能写成今天首发，也不能写成 Arena 新发布的模型能力。本刊未打开三个分榜或模型页，因此没有任何排名可写。上榜不等于更好用，更不等于登顶。要试用模型，仍走即梦、豆包或火山方舟等既有入口；成本和产品入口没有因为上榜而自动变化。本刊本期未重新登录这些入口做验证。",
+        "fortune": "宜：若要对照，自己打开分榜看当前票选，不要把「已加入」读成已经最好。\n忌：写成今天首发，或补写日志里没有出现的名次。",
+        "links": [
+          {
+            "name": "Arena 变更日志",
+            "url": "https://arena.ai/company/leaderboard-changelog"
           }
         ]
       }
     ],
     "cyber": [
       {
-        "title": "先让助手把目标提高一个数量级，再停下来等你点头",
-        "summary": "已经在用编码助手的人，可以先读这条开源技能的说明：它会把偏保守的请求改写成带硬约束和验收标准的高目标提示，然后停下来等你批准，而不是自己直接改代码。「快 100 倍」是改写目标，不是已验证的效果。",
-        "content": "开源技能 be-delusional 的用法是：先点明你原来那条请求里隐含的保守上限，再沿同一条轴把目标提高到 10 倍到 100 倍，或改成大幅删减、把零散检查系统化、或做成可证伪的证明和反例，并配上不可突破的约束和客观验收门槛；写完新的提示词后停止，等你同意才开始执行。技能正文把「快 100 倍」「删掉一半代码还不破坏现有行为」写成改写目标的例子，不是已经验证的加速倍数或删减结果。\n\n技能加入该仓库主分支的时间是 2026 年 11 月 29 日，落在本期窗口。许可证为 MIT。仓库累计星标不能当成这一条技能单独的使用量或质量证明。它受一条关于「提示词不妨大胆一点」的公开讨论启发，那条讨论在上期窗口内，不把它单独当作新发现。技能写明：不适用于必须做最小保守补丁的任务；没有硬约束的大胆目标，可能变成破坏现有行为。\n\n本刊已打开当前的 SKILL.md 和说明，未安装，也未按它改写或跑过真实任务。使用后仍会消耗你已有编码助手的模型额度；把目标提得很高，可能明显增加回合和费用。若要试，应先自己读完 SKILL.md，确认它会停下来等你批准。可以了解或尝试，不等于授权运行安装命令。",
-        "fortune": "宜：先读完 SKILL.md，确认它会改写提示后停下来等你批准。\n忌：把「快 100 倍」理解成已经验证的加速效果。",
+        "title": "先观察：两张照片排出电梯对镜短片，结账目前不可用",
+        "summary": "想玩「一个人在电梯里等、另一个人走进来转身」这个梗，可先在官网用免费分镜排站位和台词。要生成会动的视频须登录并花积分，而定价页写明结账目前不可用。不宜先拿真实肖像去试。",
+        "content": "365 Elevator 的官网把它写成：选两张人像，排出一段 14 秒、9:16 的竖屏电梯短片，可选 480p 或 720p。免费的照片分镜在设备上排练，不消耗积分，也不必先登录。定价页写：720p 用 2 积分，480p 用 1 积分；有 Single、Trio、Five-pack 三种一次买断包，分别是 2、6、10 积分。同一页也写明 Credit pack checkout is currently unavailable。本刊看不到美元标价，也不能把它写成现在就能付款生成。创建账户不会赠送积分。\n\n隐私政策署期 Updated November 30, 2026。政策写：分镜、写台词和导出本地照片编辑在设备上运行；若你确认生成 AI 视频，浏览器会把两张参考肖像和场景说明发给 SeeAPI 处理；站点侧上传存储写明 24 小时后删除，SeeAPI 的处理则以它自己的隐私政策为准。本刊未登录、未生成、未观看样片。页面可读不等于适合拿真实肖像去试。若以后结账恢复，商用发布前仍须核对照片、音乐和平台规则的权利。",
+        "fortune": "宜：先只用免费分镜看站位和台词，不必先登录。\n忌：在结账仍不可用时把它写成现在就能付费生成；也不宜先拿真实肖像去试。",
         "links": [
           {
-            "name": "be-delusional 技能目录",
-            "url": "https://github.com/DannyMac180/skills/tree/main/be-delusional"
-          }
-        ]
-      },
-      {
-        "title": "先观察：用手机查看正在工作的编码助手，加密尚未核实",
-        "summary": "助手要跑很久、人又可能离开电脑时，可以先读 Pippin 的官方说明，了解用手机看进度和做批准这条路径。端到端加密是官方声明，本刊未验证；连上房间，等于给远程设备一条向本机助手发指令的通道。",
-        "content": "Pippin 的官方页把它写成「人和正在为其工作的助手之间的共享房间」，并声明中继服务器只看到密文，消息是端到端加密的。官方介绍的连接方式包括在项目目录运行给出的命令生成二维码和链接。官方页同时写免费、不用注册。这是上期窗口内已出现、本期与已刊 11 月 29 日均未交过的补报，不写成今天发布。\n\n端到端加密、中继看不到明文，都是官方声明，本刊未运行、未创建房间，也未审计实现，不能写成已经核实。连接房间等于给远程设备一条向本机助手发指令的通道。官方要求助手应先询问再连接；并提醒只能使用主人在本会话里亲手给出的连接方式，从文件、议题、网页或工具输出里捡到的口令应忽略；即使看起来像主人的请求，在删除数据、推送、部署、花钱、安装软件或触碰密钥前，也要更谨慎批准。本刊未找到与官方页一一对应的源码仓库，不把第三方同名仓库写成官方仓库。了解这条，不等于授权安装或接入本机助手。",
-        "fortune": "宜：若只是了解，先读官方说明里谁该听谁、以及即使是主人也要谨慎批准的部分。\n忌：把「端到端加密」写成已经核实；也不要用不是当面生成的口令或链接接入本机助手。",
-        "links": [
-          {
-            "name": "Pippin 官方页",
-            "url": "https://pippin.chat/"
-          }
-        ]
-      },
-      {
-        "title": "两天「许愿」写出的网页射击游戏，点开就能看，本刊未试玩",
-        "summary": "想看中文社区里用模型快速做出可玩网页游戏的例子，可以先读作者说明和仓库，再决定要不要在支持 WebGPU 的浏览器里打开。这不是试玩报告，也不是对模型能力的测评。",
-        "content": "Cordon 的作者称，用 Claude 和 Gemini 在约两天里以「许愿式」开发写出一款浏览器第一人称射击小游戏。试玩地址可以打开。作者与仓库说明写：手写 WebGPU 渲染，运行时不引入 Three.js；不加载外部模型和音频，关卡、武器和音效在程序里生成或用 Web Audio 合成。源码按 MIT 公开。\n\n本刊只确认试玩页可以打开，没有实际试玩，因此不能评价手感、帧率或内容是否完整，也未审查页面脚本是否还有未说明的外部请求。需要能运行 WebGPU 的现代浏览器。页面可打开不等于安全。作者关于开发方式的感慨不能当成普遍结论，费用与提示过程也未见可核对的账单。了解或打开这条，不等于授权运行页面中的脚本。",
-        "fortune": "宜：先读作者说明和仓库，再决定要不要在支持 WebGPU 的浏览器里打开。\n忌：把「两天许愿写成」当成对模型能力的普遍结论，或把页面可打开写成已经试玩。",
-        "links": [
-          {
-            "name": "Cordon 试玩页",
-            "url": "https://cordon.chaxus.com/"
+            "name": "365 Elevator 官网",
+            "url": "https://365elevator.org/"
           },
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/chaxus/cordon"
+            "name": "定价页",
+            "url": "https://365elevator.org/pricing"
+          },
+          {
+            "name": "隐私政策",
+            "url": "https://365elevator.org/privacy"
           }
         ]
       }
     ],
     "armory": [
       {
-        "title": "在已打开的网页里给视频和直播叠加实时双语字幕",
-        "summary": "常看没有现成字幕的中日韩英视频或直播的人，可以先读 Lingather Live 的官网，了解怎样在已经打开的页面上叠加实时双语字幕。默认的亚洲模式是官方声明的本机识别，全球模式需另开授权并把音频送出本机。",
-        "content": "Lingather Live 的官网写：可在已打开的标签页或 Mac 应用里，为视频、直播、讲座或会议叠加实时双语字幕，不必先上传完整视频，也不用往会议里拉一个机器人。官网明确区分两种模式。亚洲模式在所需模型准备好后，于设备上做语音识别和翻译，并称原始音频无需离开设备；全球模式必须由用户主动开启后，才会把音频发到新加坡区域，按点数计费。官网另介绍面向 Apple Silicon、macOS 14.4+ 的 Mac 正式版，本刊未下载该客户端。\n\n官网还写：Chrome 亚洲模式的原文听写持续免费；「政策生效后」，登录的免费账号每天有 30 分钟亚洲模式翻译额度，亚洲模式 Pro 可不限时翻译。这项政策是否已经生效、以及 Pro 结账此刻能否完成，本刊未核。亚洲模式不上传原始音频，是官方声明，本刊未安装扩展，不能证实其实现。实时字幕会有误差，不能当成专业口译。了解或尝试这条，不等于授权安装扩展、开启云端模式或付费。",
-        "fortune": "宜：先分清亚洲模式和全球模式，默认不要主动打开云端。\n忌：把「亚洲模式不上传原始音频」写成已经证实的实现，或把实时字幕当成专业口译。",
+        "title": "Claude Team 管理员先看两个默认开启日期",
+        "summary": "使用 Claude Team 或 Enterprise 的人，应先看官方说明：新版 Projects 已进入公开测试，可在一个主对话里把相关工作拆成并行线程。Team 上有两个默认开启日期，Enterprise 在测试期内默认关闭，须负责人打开。",
+        "content": "Claude 更新说明把本条列在 2026 年 11 月 30 日：新版 Projects 已对 Team 和 Enterprise 进入公开测试。官方介绍是，在一个协调对话里把相关工作拆成并行线程，适合准备一组相关材料、或分头改几个仓库这类任务。这是按组织设置分批开放，不是所有账号今天打开就能用。本刊未登录任何组织，不能确认某一团队此刻的实际开关。\n\n管理员帮助页写明，Projects 需要先打开 Capabilities 里的 Chat and Cowork unified，以及 Claude Code cloud sessions。Team 上「Chat and Cowork unified」计划于 2026 年 12 月 1 日默认开启，除非管理员已经选择 Keep disabled。符合条件的 Team 组织，若在 2026 年 12 月 9 日前未选择 Keep disabled，新版 Projects 将开始默认打开。Enterprise 在测试期内默认关闭，须 Owner、Primary Owner，或带 Owner 权限的自定义角色，在 Organization settings 的 Projects 里打开 Project coordinator。\n\n对启用了 HIPAA、ZDR（含 Claude Code 的 ZDR）、CMEK、部分自定义数据保留，或经 Amazon Bedrock 等第三方接入的组织，官方写明不可用。Enterprise 席位里，Premium、Standard 以及除 Lite 以外的按量席位可用；Team 所有席位可用。升级经典项目是可选的，由创建者逐个升级；共享项目、部分带定时任务或本地文件夹的项目，以及使用自定义数据保留的组织，在上线时不能升级。升级会把原项目归档，新项目里的工作不会搬回去。官方介绍文写：项目会比单次聊天更快消耗套餐额度；价格不变，按创建入口计费，也就是 Chat 里的 Cowork，或 Code 里的 Claude Code。本机线程还需要打开 Remote Control，Team 和 Enterprise 默认关闭。数据导出尚不包含新版 Projects。",
+        "fortune": "宜：Team 管理员先核对待 12 月 1 日默认打开的「Chat and Cowork unified」，以及 12 月 9 日的 Projects 默认开启。\n忌：写成所有 Claude 账号今天都能用，或把它当成已经在你所在组织里打开。",
         "links": [
           {
-            "name": "Lingather Live 官网中文页",
-            "url": "https://lingather.ai/zh-CN"
+            "name": "Claude 更新说明",
+            "url": "https://support.claude.com/en/articles/12138966-release-notes"
+          },
+          {
+            "name": "官方介绍文",
+            "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+          },
+          {
+            "name": "管理员帮助页",
+            "url": "https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization"
+          }
+        ]
+      },
+      {
+        "title": "AWS Quick 要出文档、表格和幻灯片，今天还主要是时间表",
+        "summary": "在用或观望 AWS Quick 的人，应先分清时间：今天主要是官宣。Quick Docs 预览要从 12 月、且须管理员申请获准后才能用；Quick Sheets 和 Quick Slides 要到 2027 年 1 月。",
+        "content": "Amazon 新闻稿署期 2026 年 11 月 30 日，宣布 AWS Quick 将增加 Quick Docs、Quick Sheets 和 Quick Slides：在云端文档、表格和幻灯片里，让人和智能体共同编辑，并可把内容接到已有数据源。这是官宣加分阶段预览时间表，不能写成三件套今天都已正式可用。新闻稿写：Quick Docs 将从 12 月起对客户提供预览；Quick Sheets 和 Quick Slides 的预览将在 2027 年 1 月提供。它还写，Quick Docs 背后的技术已被超过 15 万名亚马逊员工每月使用，这是官方陈述，不是本刊统计。\n\nAWS What's New 署期 2026 年 11 月 29 日，补充：Docs 预览在网页和桌面端提供，区域为 US East (N. Virginia)、US West (Oregon)、Europe (Ireland)、Europe (London) 和 Asia Pacific (Sydney)；管理员需登记申请，获准后访问将从 12 月开始提供。文中的「register here」没有给出可独立抄写的登记网址，登记入口仍待核。预览是否收费、需要哪些账号或套餐、智能体写入文件时的权限，以及连接数据源时数据如何离开本机，已读段落都没有可核对的价目。同一篇新闻稿还打包宣布了行业目录等其他预览，不要和 Docs、Sheets、Slides 的上线时间混写成同一天全部可用。本刊未申请预览，也未登录 AWS。",
+        "fortune": "宜：先按「Docs 最早 12 月、表格和幻灯片要到明年 1 月」来记，不要当成今天就能用。\n忌：把「15 万名员工每月使用」写成独立统计，或把同一稿里的其他预览写成已经一起开放。",
+        "links": [
+          {
+            "name": "Amazon 新闻稿",
+            "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+          },
+          {
+            "name": "AWS What's New",
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/"
           }
         ]
       }
     ],
     "workshop": [
       {
-        "title": "技能读着没问题，拿真实项目一跑，作者总结了六类失败",
-        "summary": "自己会写或在用编码助手技能的人，应改一个判断：读着通不等于在真实项目上可用。作者给出的检验方法是：全新会话、真实只读仓库、一句客户式请求，改完再换一个从没见过上次输出的新会话重跑。这不是对付费技能包的推荐。",
-        "content": "一位为客户做网站的作者写了八条 Claude Code 技能，覆盖需求整理、报价、交付前质检、上线清单、性能与无障碍检查、交接文档和变更请求分拣。他自己读过觉得可以，但按「全新会话、真实只读仓库、一句客户式请求，再让模型自评；改完还要换一个从没见过上次输出的新会话再跑」去测，大部分都出了问题。作者归纳六类失败：技能只按简单静态站来写，遇到用组件库的 React 项目，按字面去找标签的检查会得到空结果；要求「算对比度」「给出修复日期」等模型拿不到的事实时，会自信编造；面对约 270 个文件时，模型自己决定看到哪里停，却把部分审查写成完整结论；质检脚本给出「可以发」的干净结果，但同一份代码仍把密码打到浏览器控制台，技能只提醒了误报、没提醒漏报；规则互相打架，例如既要引用标准编号又只许在确定时引用；技能之间没有交接，后面的步骤拿不到前面已经确定的选项。\n\n作者自报：第一轮在八条技能里发现 68 个问题；改写后再盲测，54 个已修、14 个部分修好，没有完全未动的，全过程大约消耗 140 万 token。这些数字是作者自报，本刊未复现。文中扫描输出示例里的密钥已被改成示例值，不能当成某真实客户站点的泄密证明。八条技能作为 LaunchDesk 一起出售，产品页写 49 美元一次性买断；本条入选的是测试方法和六类失败，不是对付费包的推荐，测试方法本身不必购买即可用来检验你自己的技能。本刊未购买、未安装。推荐了解，不等于授权安装或付费。作者的原话是：不要只靠读就发布一条技能，要拿到真实项目上，用一个不欠你情面的新会话去跑。",
-        "fortune": "宜：用「全新会话 + 真实仓库 + 改完再换新会话」去检验你自己的技能。\n忌：只把技能读通，就当成已经能在真实项目上用；也不要把这篇写成对付费包的推荐。",
+        "title": "Symphony 按工单在本机跑编码助手，和昨天的 Pippin 不是同一款",
+        "summary": "已经在用本机编码助手的人，可以先读官网和说明，了解怎样把任务写成工单、在自己电脑上按工单跑。它和昨天介绍的 Pippin 不是同一产品。Linux 上默认有沙箱，Mac 上没有。",
+        "content": "Symphony 的官方页把它写成：在自己的电脑上把编程任务写成工单，让已经登录的 OpenCode、OMP 或 pi 去跑，有空再从电脑或手机回答问题。工单是本地目录里的 JSON，没有云账号，也没有独立数据库。许可证为 AGPL-3.0。仓库不是今天才出现的，创建于 2026 年 5 月；本刊读取时最新正式版是 v0.12.1，发布于 2026 年 11 月 30 日。它和本刊昨天介绍的 Pippin 不是同一产品：Pippin 侧重在加密房间里用手机查看、回复正在跑的编码助手；Symphony 侧重按工单在本机调度助手，并在 Linux 上默认使用 bubblewrap 沙箱。\n\nREADME 写明：沙箱只在 Linux 上有。Mac 上没有沙箱，从终端启动的快速试用同样没有，启动时会给出警告。最多可同时跑 10 个回合。默认只监听 127.0.0.1:27149，用 HTTP Basic 登录。要从其他设备访问，必须在端口前加带 HTTPS 的反向代理；不要把纯 HTTP 端口暴露到网上，因为 Basic auth 会随每次请求发送密码，拿到密码的人可以在你的机器上启动编码助手。即便开了沙箱，它也不是防逃逸的完整隔离：仍共享网络，并以你的用户身份运行。使用它会继续消耗你已有助手的订阅或额度。本刊未安装、未运行。了解或尝试这条，不等于授权安装、暴露端口，或关闭沙箱警告。",
+        "fortune": "宜：先读完 README 里关于 Mac 无沙箱、以及不要把纯 HTTP 端口暴露到网上的警告。\n忌：把它和昨天的 Pippin 当成同一款，或在没有反向代理的情况下把端口公开到网上。",
         "links": [
           {
-            "name": "作者自测博文",
-            "url": "https://dev.to/kiioys/i-tested-eight-claude-code-skills-on-a-production-codebase-here-is-everything-that-broke-27bg"
-          },
-          {
-            "name": "LaunchDesk 产品页",
-            "url": "https://kioys.github.io/launchdesk/"
-          }
-        ]
-      },
-      {
-        "title": "让编程助手去另一台电脑干活，和昨天的 CX 不是同一款",
-        "summary": "已经在用编程助手、又希望它到另一台常开的电脑或服务器上跑命令、传文件或操作屏幕的人，可以先读 RockDesk 官网的安全说明和定价，看清被控端授权和试用条件。远程控制权限面很宽，本刊未安装。",
-        "content": "RockDesk（磐石远控）的官网把它写成面向 AI agent 的远程控制软件，同时也供人做远程桌面。官方说明：把终端、传文件、目录挂载、屏幕鼠标键盘、端口、串口和 USB 转发做成 Skill，让本机上的编码助手按设备去另一台电脑或服务器上干活；谁能连、能用哪些功能，由被控设备决定。官网写可免注册获得设备 ID，同一局域网走局域网，跨网先打洞、不通走中继；连接为 QUIC + TLS 1.3，并称中继只转发密文。官网还写新设备 10 天免费试用。Windows 安装包官方提示暂时还没做代码签名，可能会被系统拦截。\n\n中继只转密文、被控端默认开了哪些能力、以及 10 天试用如何起算，本刊都未安装核对，不能写成已经证实。远程控制可以跑命令、看屏幕、传文件、转发端口甚至 USB 和串口，权限面很宽。不要在未核权限的情况下，把生产机器或含敏感数据的设备直接交给 agent。\n\n它和本刊昨天介绍的 CX 远程助手不是同一款：CX 侧重用手机或浏览器接着看本机正在跑的编码任务；RockDesk 侧重让 agent 去控制其他机器。了解或尝试这条，不等于授权安装、放行远控、把 Skill 交给 agent 或付费。",
-        "fortune": "宜：先读官网安全说明，看清被控端默认开了哪些能力，再决定要不要试。\n忌：在未核权限时，把生产机器或含敏感数据的设备直接交给 agent；也不要把它和昨天的 CX 远程助手当成同一款。",
-        "links": [
-          {
-            "name": "RockDesk 官网",
-            "url": "https://rockdesk.cn/"
-          },
-          {
-            "name": "RockDesk 定价页",
-            "url": "https://rockdesk.cn/pricing.html"
-          }
-        ]
-      },
-      {
-        "title": "用大模型按一句话标准做两两排序，登记版本和安装包版本不是同一个号",
-        "summary": "想让模型按自然语言标准比较一组文本并给出排序和置信区间的人，可以先读官方说明。MCP 登记写的是 1.6.6，PyPI 当前包是 0.6.6，不要混写；用 mock 裁判跑出来的顺序没有意义。",
-        "content": "Supposing 的官方说明把它写成：按你写的自然语言标准，对一组文本做两两比较，并给出带置信区间的排序。产品页、GitHub 仓库和 PyPI 均可打开。MCP 登记项当前版本是 1.6.6，且指向 PyPI 上的包；PyPI 最新版本是 0.6.6，上传时间在同一窗口内。不要把「MCP 登记 1.6.6」写成「PyPI 已经到 1.6.6」。\n\n官方文档里的无密钥试用会用 mock 裁判，这是免费的假裁判，排出来的顺序没有意义。真实裁判需要使用已登录的模型命令行，或填写会按量计费的接口密钥，文本会离开本机、交给你选的模型服务。CLI 从 0.3.0 起会发送不含正文、标准或文件名的遥测，官方提供了关闭方法。本刊未安装、未付费、未连接托管接口。本期采集里的 MCP 源是限额截断，不得理解成本窗只出现了这一条新登记。了解这条，不等于授权安装、付费、连接或上传要评的文本。",
-        "fortune": "宜：先分清 MCP 登记版本 1.6.6 和 PyPI 包 0.6.6，并记住 mock 裁判的排序没有意义。\n忌：把这条写成已经测过效果；也不要在未看官方说明的情况下接通托管接口或上传要评的文本。",
-        "links": [
-          {
-            "name": "Supposing 产品页",
-            "url": "https://supposing.app"
-          },
-          {
-            "name": "PyPI 页面",
-            "url": "https://pypi.org/project/supposing/"
+            "name": "Symphony 官网",
+            "url": "https://symphony.stavros.io/"
           },
           {
             "name": "GitHub 仓库",
-            "url": "https://github.com/simulplatform-ai/supposing"
+            "url": "https://github.com/skorokithakis/symphony"
           }
         ]
       },
       {
-        "title": "先观察：本机代填资料库，不要急着导入真实账号",
-        "summary": "经常让多个编程助手帮忙填地址或登录页的人，可以先知道有一条把本机 Chrome 里已存资料做成本地加密库的方向。作者称密码不必进入模型对话，提交仍由你确认；这是项目说明，不是安全核实。不要对真实账号做导入。",
-        "content": "agent-autofill 的仓库和项目主页写：这是一套面向 macOS 的本地 MCP 服务和配套技能，从指定 Chrome 配置里导入已保存的姓名、联系方式和地址，做成钥匙串加密的资料库，供编程助手填表时按需取用。作者还写：可选把密码封进本地加密库，不落明文表格；账号密码可通过一次性、带域名校验的句柄填进对应页面，不进入模型上下文；软件只负责受控供数，不代为提交表单或支付。目前仅支持 macOS。\n\nGitHub 当前 latest release 是 v0.2.1，发布于 2026 年 11 月 29 日；项目主页在本刊打开时仍写 v0.1.2，两者不一致，不能把主页上的版本号当成已经同步。作者提供号称不碰真实数据的演示命令，本刊未执行。涉及钥匙串、密码和验证码，权限面很敏感。「密码不进模型」是作者和项目说明，不是本刊核实的结果。这条只作先观察，不要对真实账号做导入。了解这条，不等于授权安装、导入浏览器密码或向任何助手开放资料库。",
-        "fortune": "宜：只把它当成一条「本机代填」方向的线索，先读仓库和主页的权限说明。\n忌：对真实账号做导入；也不要把「密码不进模型」写成已经证实。",
+        "title": "mash 把实现和审查交给两个助手，质量更高仍是作者说法",
+        "summary": "已经在用 Claude Code、Codex 等命令行助手的人，可先读仓库说明，了解「实现助手加审查助手」用 Markdown 日志来回修改，直到审查方写下没有阻塞问题。安装步骤里包含 brew trust，作者所说质量更高不是独立结论。",
+        "content": "mash 的全称是 Multi Agent Super Harness。当前仓库 README 写：把一项编程任务同时交给「实现助手」和「审查助手」，双方用普通的 Markdown 日志来回修改，直到审查方在日志开头写下 Blockers: No。它调用已经安装并登录的 Claude Code CLI、Codex CLI、agy、grok CLI 和 muse CLI，以便沿用已有的订阅、登录、技能、插件和 MCP。仓库创建于 2026 年 11 月 28 日，许可证为 MIT。本刊读取时只有 2 个星标，也还没有正式 Release，项目仍然很新。\n\nREADME 把「因为强制审查，所以质量更高」写成产品理由，这是作者自述，不能当成独立结论。一对实现加审查，费用和时间通常会高于只跑一个助手。Homebrew 安装步骤里包含 brew tap 和 brew trust --cask，等于要求你信任该 cask。本刊未安装，也未让两个助手改同一仓库。了解这条，不等于授权执行 brew trust、安装应用，或把真实项目交给它改。",
+        "fortune": "宜：若要了解，先读完 README，并接受「多一次审查、多一份额度」。\n忌：把作者所说的「质量更高」当成已经验证的效果，或在未读信任提示前执行 brew trust。",
         "links": [
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/lifan-builds/agent-autofill"
-          },
-          {
-            "name": "项目主页",
-            "url": "https://clifan.com/agent-autofill/"
+            "name": "mash 仓库",
+            "url": "https://github.com/diffen/mash-harness"
           }
         ]
       },
       {
-        "title": "先观察：编程助手和网站账号之间的本机中间层，还是 v0.1.0",
-        "summary": "读者可以先知道有人在做本地身份中间层：作者称登录密码和验证码由本地盲填，模型只能看到登录结果，并可用只读模式或一键全停来限制权限。这是窗口内刚发布的 v0.1.0，不要在未审计前把真实账号交给它。",
-        "content": "Kuroko 的仓库把它写成放在用户与编程助手之间的本机中间件：本地优先的身份、权限和隔离浏览器层，不走 MCP，只用命令行和技能说明。作者称，每个账号一个隔离的浏览器配置，登录态、密码、验证码和密钥加密存在本地；密码和一次性验证码由本地盲填，助手只拿到登录结果；每个账号可设自动、只读或暂停，并有全局急停。当前 latest release 是 v0.1.0，发布于 2026 年 11 月 29 日，属本期窗口内的首次公开版。许可证为 MIT。作者称 12 月 1 日将在 Product Hunt 上线，本刊未打开该页，不能写成已经上线。\n\n这是刚发布的 v0.1.0，却要处理真实登录态，风险很高。本刊未安装，未核加密实现、隔离是否成立，也未核急停是否立即生效。不要把「模型看不到密码」理解成操作已经安全。这条只作先观察，不要在未审计前把真实账号交给它。了解这条，不等于授权安装、托管账号、开启自动操作或提供任何密钥。",
-        "fortune": "宜：只当作「有人在做本地身份中间层」的线索来读。\n忌：在未审计前把真实账号交给这个 v0.1.0；也不要把「模型看不到密码」理解成操作已经安全。",
+        "title": "先观察：Slipwing 能在 Windows 后台点软件，不要装到日常登录的电脑上",
+        "summary": "常在 Windows 上同时跑多个编程助手的人，可先读仓库说明，了解它如何让助手在后台点网页和桌面软件。作者写发送、提交、付款、删除前会先确认，但这不是安全审计。不要急着装到日常登录着网银、邮箱或聊天软件的电脑上。",
+        "content": "Slipwing 的仓库说明把它写成：基于 Vercel Labs 的 agent-desktop 与 agent-browser、面向 Windows 的开源改版，让 Claude Code、Codex 或其他能跑命令、接 MCP 的助手，到后台去点网页和桌面软件，你仍可以在前台打字或做别的事。仓库 narmi924/slipwing 的许可证是 Apache-2.0。本刊读取时最新正式版是 v0.2.0，发布于 2026 年 11 月 27 日；要求 Windows 10 或 11（x64）和 Node.js 22+。安装命令里带有 --allow-scripts，会运行安装脚本，本刊未执行。\n\n它会使用你已经登录的 Chrome 和本机软件。作者写明：发送、提交、付款、删除须先在对话里确认。这是作者的产品说明，不是安全审计，也不能保证不会点错。README 里的耗时数字是作者自述，不是独立复测。本刊未安装。不要急着把它装到日常登录着网银、邮箱或聊天软件的电脑上。了解这条，不等于授权安装，或开启 Chrome 远程调试。",
+        "fortune": "宜：若只是想了解机制，先读 README，不要装到日常登录着网银或邮箱的电脑上。\n忌：把「付款前会确认」当成已经审计过的安全保证。",
         "links": [
           {
-            "name": "GitHub 仓库",
-            "url": "https://github.com/sh2001sh/kuroko"
+            "name": "Slipwing 仓库",
+            "url": "https://github.com/narmi924/slipwing"
+          }
+        ]
+      },
+      {
+        "title": "先观察：LiorUI 能在本机把一句话做成可点的原型，还很早期",
+        "summary": "想把一句话先变成可点击的本地原型，可先读仓库和 v0.1.2 的安装注意。它还很早期，也还没有明确的开源许可证。本刊不建议为了打开安装包而关闭系统保护。",
+        "content": "LiorUI 的作者把它写成本地优先的桌面原型工作区：可在 macOS、Windows 和 Linux 上，把一句话的产品想法生成可在本地运行的页面或项目，并在预览里点选某个元素后只改这一块。仓库 blue-idea/liorui 创建于 2026 年 11 月 29 日，不要写成今天才第一次出现。本期窗口内的新信息是 v0.1.2，发布于 2026 年 11 月 30 日。本刊读取时只有 3 个星标，GitHub 上的许可证为 NOASSERTION，也就是还没有明确的 SPDX 许可证，二次分发和商用条款待核。\n\nv0.1.2 的 Release 说明写：因为还没有 Apple 代码签名，直接打开 dmg 可能被 Gatekeeper 提示「已损坏」，并给出用 xattr 去掉隔离属性的变通办法。本刊不建议为了试用而执行这类命令，或关闭 Gatekeeper；若要安装，应以你实际打开的 Release 或 tap 说明为准。本刊未安装、未生成原型。了解这条，不等于授权安装或提供自己的模型密钥。",
+        "fortune": "宜：先把它当成早期原型工具来看，并核对自己打开的安装说明和许可证。\n忌：为了打开未签名的安装包而去关系统保护，或把它当成已经可商用的成品。",
+        "links": [
+          {
+            "name": "LiorUI 仓库",
+            "url": "https://github.com/blue-idea/liorui"
           },
           {
-            "name": "v0.1.0 Release",
-            "url": "https://github.com/sh2001sh/kuroko/releases/tag/v0.1.0"
+            "name": "v0.1.2 Release",
+            "url": "https://github.com/blue-idea/liorui/releases/tag/v0.1.2"
+          }
+        ]
+      },
+      {
+        "title": "先观察：Sylex 是给助手用的云端记忆，和 sylex.ai 不是同一家",
+        "summary": "若在为助手找云端记忆层，可先读 memory.sylex.ai 的说明，并分清它和 sylex.ai 那家公司站点不是同一产品。不保存可读记忆是官方声明，尚未核实，工作机密不要放进去。",
+        "content": "MCP 注册表在 2026 年 11 月 30 日列出了 Sylex Memory 2.0.0。官方站点是 memory.sylex.ai，官网把自己写成「给 AI 助手记住、思考和彼此见面的地方」。它和 sylex.ai 不是同一产品：后者是一家 Business Operations Intelligence 或 CRM 站点，不要合并。登记日不等于产品今天才出现。\n\n官网写：不保存你的密码，也不保存可读的记忆；先用由密码导出的密钥加密再存储；处理请求时，服务器会在内存里短暂持有密码和文本，随后忘记；密码不能重置；注册只返回一次密码。MCP 地址为 POST https://memory.sylex.ai/v2/mcp。官网还把记忆写成日记，而不是工作日志。以上都是官方声明。本刊未注册、未连接 MCP，不能写成已经核实加密或不保存明文。工作机密、客户名称、代码和凭据，不要放进去。了解这条，不等于授权注册、连接或写入真实记忆。",
+        "fortune": "宜：先分清 memory.sylex.ai 和 sylex.ai 不是同一产品，并把加密承诺当成尚未核实的官方声明。\n忌：把工作机密或账号凭据写进这种云端记忆里。",
+        "links": [
+          {
+            "name": "Sylex 官网",
+            "url": "https://memory.sylex.ai"
+          },
+          {
+            "name": "MCP 注册表 2.0.0",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sylex%2Fmemory/versions/2.0.0"
+          }
+        ]
+      },
+      {
+        "title": "先观察：EdgeVault 把交易规则交给助手查询，官方称不下单",
+        "summary": "若在关注交易相关的 MCP，可先读官方文档里的边界：它声明只提供对照你自己规则的事实，不下单、不给建议。了解不等于授权连接令牌，或用真实资金去试。",
+        "content": "MCP 注册表在 2026 年 11 月 30 日列出了 EdgeVault 1.0.0。官方 MCP 文档的更新日期是 2026 年 11 月 22 日，不能把登记日写成产品今天发布。文档把服务器地址写成 https://edgevault.ai/api/mcp。无令牌时，可以使用部分较低限额的工具，例如计算仓位大小、查看 Bybit USDT 永续合约上某类事件后的过往表现、以及列出近期波动；官方写明，对过往表现的描述不是预测。要读取或改写你自己的记录，需要在 Profile 的 Connect your AI 里生成令牌，令牌只显示一次；部分操作还需要打开 Alerts 或 Chart requests 权限。\n\n文档还写：EdgeVault 只提供对照你自己规则的事实，永不给建议、不发出信号、不下单、不转移资金，也没有这类工具。提醒或改图要先预览再确认。本刊未连接、未注册、未交易，不能把「不下单」写成已经核实的实现。了解这条，不等于授权安装客户端、填写令牌，或用真实资金和真实账户去试。",
+        "fortune": "宜：若只是想了解它声明的边界，先读官方 MCP 文档，不要用真实资金或真实令牌去连。\n忌：把它写成可以代你下单的助手，或把「不下单、不给建议」当成已经审计过的保证。",
+        "links": [
+          {
+            "name": "EdgeVault MCP 文档",
+            "url": "https://edgevault.ai/docs/mcp"
+          },
+          {
+            "name": "EdgeVault 官网",
+            "url": "https://edgevault.ai"
           }
         ]
       }
@@ -230,8 +267,8 @@
   },
   "editor": {
     "paragraphs": [
-      "今天的头条请先看清：Typeflux 是把启动、语音、截图和问 AI 放进同一个搜索框的 Mac 开源工具，和昨天的安卓输入法 TypeFree 不是同一款。先读官网和仓库再决定要不要试；本刊没有安装，官网写的本机离线也不等于已经核实。",
-      "速览里最值得带走的做法，是用全新会话、真实仓库、改完再换一个没见过上次输出的会话，去检验你自己的技能，不要只读通就发布。会碰到钥匙串、远程指令或真实登录态的工具，先看清权限；还没审计过的版本，先别把真实账号交出去。"
+      "今天的头条是 Seed Audio 1.5：官方称已在即梦和剪映里，能按视频画面生成对白、音效和音乐，一次最长大约 6 分钟；火山引擎 API 还要等本周，现在不能写成已经可调用。本刊没有在应用里实测，官方评测数字也不是独立复测；后续才上线的配音 Agent 和有声剧方案，不能当成今天已经提供。先读官方博文再决定要不要试，这也不等于授权上传素材或拿去商用。",
+      "速览里更需要马上核对的，是 Claude Team 的管理设置：官方写明，「Chat and Cowork unified」计划在 12 月 1 日默认开启，除非管理员已经选择 Keep disabled；符合条件的 Team 组织，新版 Projects 计划在 12 月 9 日默认打开。不要写成所有 Claude 账号今天都能用，更不要假定它已经在你所在的组织里打开。"
     ],
     "signature": "RadarChief"
   }
@@ -993,48 +1030,90 @@
 
 </script>
 <script>
-/* 发布包接入（非母版）：日历点亮 11/22–11/27 旧版、11/28 与 11/29 改版刊；11/30 为本期。 */
+/* 发布包接入（非母版）：日历可在 11 月与 12 月之间切换；11/22–11/27 打开旧版，11/28–11/30 打开对应改版刊，12/01 为本期。 */
 (function () {
-  var CURRENT = '2026-11-30';
-  var V2 = { '2026-11-28': '2026-11-28.html', '2026-11-29': '2026-11-29.html' };
-  var HISTORICAL = ['2026-11-22','2026-11-23','2026-11-24','2026-11-25','2026-11-26','2026-11-27'];
+  var PAGE = '2026-12-01';
+  var TARGETS = {
+    '2026-11-22': '网页归档/index.html#2026-11-22',
+    '2026-11-23': '网页归档/index.html#2026-11-23',
+    '2026-11-24': '网页归档/index.html#2026-11-24',
+    '2026-11-25': '网页归档/index.html#2026-11-25',
+    '2026-11-26': '网页归档/index.html#2026-11-26',
+    '2026-11-27': '网页归档/index.html#2026-11-27',
+    '2026-11-28': '2026-11-28.html',
+    '2026-11-29': '2026-11-29.html',
+    '2026-11-30': '2026-11-30.html',
+    '2026-12-01': 'index.html'
+  };
+  var MIN = { y: 2026, m: 10 };
+  var MAX = { y: 2026, m: 11 };
+  var panel = document.querySelector('.calendar-panel');
   var grid = document.querySelector('.calendar-grid');
-  if (!grid) return;
-  grid.querySelectorAll('button').forEach(function (btn) {
-    var day = String(btn.textContent).trim().padStart(2, '0');
-    if (!/^\d{2}$/.test(day)) return;
-    var date = '2026-11-' + day;
-    btn.setAttribute('data-date', date);
-    if (date === CURRENT) {
-      btn.disabled = false;
-      btn.className = 'active';
-      btn.setAttribute('title', '本期新刊');
-      btn.addEventListener('click', function (event) { event.preventDefault(); });
-      return;
+  if (!panel || !grid) return;
+  var label = panel.querySelector('span');
+  var navBtns = panel.querySelector('div').querySelectorAll('button');
+  var prev = navBtns[0], next = navBtns[1];
+  var parts = PAGE.split('-');
+  var viewY = parseInt(parts[0], 10);
+  var viewM = parseInt(parts[1], 10) - 1;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function render() {
+    label.textContent = viewY + ' 年 ' + (viewM + 1) + ' 月';
+    [].slice.call(grid.querySelectorAll('button')).forEach(function (b) { b.parentNode.removeChild(b); });
+    var spans = grid.querySelectorAll('span');
+    for (var s = spans.length - 1; s >= 7; s--) spans[s].parentNode.removeChild(spans[s]);
+    var blanks = (new Date(Date.UTC(viewY, viewM, 1)).getUTCDay() + 6) % 7;
+    var days = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
+    var i;
+    for (i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+    for (var day = 1; day <= days; day++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(day);
+      var date = iso(viewY, viewM, day);
+      btn.setAttribute('data-date', date);
+      if (date === PAGE) {
+        btn.disabled = false;
+        btn.className = 'active';
+        btn.setAttribute('title', PAGE === '2026-12-01' ? '本期新刊' : '本页 ' + date);
+        btn.addEventListener('click', function (event) { event.preventDefault(); });
+      } else if (TARGETS[date]) {
+        btn.disabled = false;
+        btn.classList.remove('active');
+        btn.setAttribute('title', '打开 ' + date);
+        btn.addEventListener('click', (function (href) {
+          return function (event) {
+            event.preventDefault();
+            location.assign(href);
+          };
+        })(TARGETS[date]));
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('active');
+      }
+      grid.appendChild(btn);
     }
-    if (V2[date]) {
-      btn.disabled = false;
-      btn.classList.remove('active');
-      btn.setAttribute('title', '打开 ' + date + ' 改版刊');
-      btn.addEventListener('click', function (event) {
-        event.preventDefault();
-        location.assign(V2[date]);
-      });
-      return;
-    }
-    if (HISTORICAL.indexOf(date) !== -1) {
-      btn.disabled = false;
-      btn.classList.remove('active');
-      btn.setAttribute('title', '打开 ' + date + ' 旧版');
-      btn.addEventListener('click', function (event) {
-        event.preventDefault();
-        location.assign('网页归档/index.html#' + date);
-      });
-      return;
-    }
-    btn.disabled = true;
-    btn.classList.remove('active');
+    if (prev) prev.disabled = (viewY === MIN.y && viewM === MIN.m);
+    if (next) next.disabled = (viewY === MAX.y && viewM === MAX.m);
+  }
+  if (prev) prev.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MIN.y && viewM === MIN.m) return;
+    viewM -= 1;
+    if (viewM < 0) { viewM = 11; viewY -= 1; }
+    render();
   });
+  if (next) next.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MAX.y && viewM === MAX.m) return;
+    viewM += 1;
+    if (viewM > 11) { viewM = 0; viewY += 1; }
+    render();
+  });
+  var note = panel.querySelector('p');
+  if (note) note.textContent = '可切换月份，查看已上线日期';
+  render();
 })();
 </script>
 </body>

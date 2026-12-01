@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script>
-/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29 打开 11/29 改版刊；#2026-11-30 回到本期首页；#2026-11-28 留在本页。 */
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29、#2026-11-30 打开对应改版刊；#2026-12-01 回到本期首页；#2026-11-28 留在本页。 */
 (function () {
   var hash = location.hash.slice(1);
   var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
@@ -11,6 +11,8 @@
   } else if (hash === '2026-11-29') {
     location.replace('2026-11-29.html');
   } else if (hash === '2026-11-30') {
+    location.replace('2026-11-30.html');
+  } else if (hash === '2026-12-01') {
     location.replace('index.html');
   }
 })();
@@ -946,48 +948,90 @@
 </script>
 
 <script>
-/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可回 11/30 本期，或打开 11/29 改版刊与 11/22–11/27 旧版。 */
+/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可在 11 月与 12 月之间切换，打开其他已上线日期或回到 12/01 本期首页。 */
 (function () {
-  var CURRENT = '2026-11-28';
-  var V2 = { '2026-11-29': '2026-11-29.html', '2026-11-30': 'index.html' };
-  var HISTORICAL = ['2026-11-22','2026-11-23','2026-11-24','2026-11-25','2026-11-26','2026-11-27'];
+  var PAGE = '2026-11-28';
+  var TARGETS = {
+    '2026-11-22': '网页归档/index.html#2026-11-22',
+    '2026-11-23': '网页归档/index.html#2026-11-23',
+    '2026-11-24': '网页归档/index.html#2026-11-24',
+    '2026-11-25': '网页归档/index.html#2026-11-25',
+    '2026-11-26': '网页归档/index.html#2026-11-26',
+    '2026-11-27': '网页归档/index.html#2026-11-27',
+    '2026-11-28': '2026-11-28.html',
+    '2026-11-29': '2026-11-29.html',
+    '2026-11-30': '2026-11-30.html',
+    '2026-12-01': 'index.html'
+  };
+  var MIN = { y: 2026, m: 10 };
+  var MAX = { y: 2026, m: 11 };
+  var panel = document.querySelector('.calendar-panel');
   var grid = document.querySelector('.calendar-grid');
-  if (!grid) return;
-  grid.querySelectorAll('button').forEach(function (btn) {
-    var day = String(btn.textContent).trim().padStart(2, '0');
-    if (!/^\d{2}$/.test(day)) return;
-    var date = '2026-11-' + day;
-    btn.setAttribute('data-date', date);
-    if (date === CURRENT) {
-      btn.disabled = false;
-      btn.className = 'active';
-      btn.setAttribute('title', '本页 11/28 改版刊');
-      btn.addEventListener('click', function (event) { event.preventDefault(); });
-      return;
+  if (!panel || !grid) return;
+  var label = panel.querySelector('span');
+  var navBtns = panel.querySelector('div').querySelectorAll('button');
+  var prev = navBtns[0], next = navBtns[1];
+  var parts = PAGE.split('-');
+  var viewY = parseInt(parts[0], 10);
+  var viewM = parseInt(parts[1], 10) - 1;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function render() {
+    label.textContent = viewY + ' 年 ' + (viewM + 1) + ' 月';
+    [].slice.call(grid.querySelectorAll('button')).forEach(function (b) { b.parentNode.removeChild(b); });
+    var spans = grid.querySelectorAll('span');
+    for (var s = spans.length - 1; s >= 7; s--) spans[s].parentNode.removeChild(spans[s]);
+    var blanks = (new Date(Date.UTC(viewY, viewM, 1)).getUTCDay() + 6) % 7;
+    var days = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
+    var i;
+    for (i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+    for (var day = 1; day <= days; day++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(day);
+      var date = iso(viewY, viewM, day);
+      btn.setAttribute('data-date', date);
+      if (date === PAGE) {
+        btn.disabled = false;
+        btn.className = 'active';
+        btn.setAttribute('title', PAGE === '2026-12-01' ? '本期新刊' : '本页 ' + date);
+        btn.addEventListener('click', function (event) { event.preventDefault(); });
+      } else if (TARGETS[date]) {
+        btn.disabled = false;
+        btn.classList.remove('active');
+        btn.setAttribute('title', '打开 ' + date);
+        btn.addEventListener('click', (function (href) {
+          return function (event) {
+            event.preventDefault();
+            location.assign(href);
+          };
+        })(TARGETS[date]));
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('active');
+      }
+      grid.appendChild(btn);
     }
-    if (V2[date]) {
-      btn.disabled = false;
-      btn.classList.remove('active');
-      btn.setAttribute('title', '打开 ' + date + ' 改版刊');
-      btn.addEventListener('click', function (event) {
-        event.preventDefault();
-        location.assign(V2[date]);
-      });
-      return;
-    }
-    if (HISTORICAL.indexOf(date) !== -1) {
-      btn.disabled = false;
-      btn.classList.remove('active');
-      btn.setAttribute('title', '打开 ' + date + ' 旧版');
-      btn.addEventListener('click', function (event) {
-        event.preventDefault();
-        location.assign('网页归档/index.html#' + date);
-      });
-      return;
-    }
-    btn.disabled = true;
-    btn.classList.remove('active');
+    if (prev) prev.disabled = (viewY === MIN.y && viewM === MIN.m);
+    if (next) next.disabled = (viewY === MAX.y && viewM === MAX.m);
+  }
+  if (prev) prev.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MIN.y && viewM === MIN.m) return;
+    viewM -= 1;
+    if (viewM < 0) { viewM = 11; viewY -= 1; }
+    render();
   });
+  if (next) next.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MAX.y && viewM === MAX.m) return;
+    viewM += 1;
+    if (viewM > 11) { viewM = 0; viewY += 1; }
+    render();
+  });
+  var note = panel.querySelector('p');
+  if (note) note.textContent = '可切换月份，查看已上线日期';
+  render();
 })();
 </script>
 </body>
