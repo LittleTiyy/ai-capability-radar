@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script>
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-28、#2026-11-29、#2026-11-30 打开对应改版刊；#2026-12-02 回到本期首页；#2026-12-01 留在本页。 */
+(function () {
+  var hash = location.hash.slice(1);
+  var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
+  if (typography.test(hash) || hash === 'archive' || hash.indexOf('archive?') === 0) {
+    location.replace('网页归档/index.html' + location.hash);
+  } else if (hash === '2026-11-28') {
+    location.replace('2026-11-28.html');
+  } else if (hash === '2026-11-29') {
+    location.replace('2026-11-29.html');
+  } else if (hash === '2026-11-30') {
+    location.replace('2026-11-30.html');
+  } else if (hash === '2026-12-02') {
+    location.replace('index.html');
+  }
+})();
+</script>
+
+<meta charset="utf-8">
+<link rel="icon" href="网页归档/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="网页归档/favicon.ico" sizes="any">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 玩法日报｜Neo-Brutalism</title>
+<!-- 每期内容开始：网页编辑只填写下方 JSON -->
+<script type="application/json" id="issue-data">
+{
+  "date": "2026-12-01",
+  "headline": {
+    "kicker": "官方称已上线即梦和剪映，API 还要等本周",
+    "title": "Seed Audio 1.5 按《《视频画面》》生成对白、音效和音乐，一次最长约 6 分钟",
+    "summary": "最近要给短视频、剪辑或有声内容配音的人，可以先从官方写明的即梦或剪映入口试听：按视频画面生成对白、音效和音乐，并把人声、音效、环境声分开输出，单次最长大约 6 分钟。火山引擎 API 官方写的是「将于本周上线」，现在还不能写成已经可调用。本刊未在应用内实测，官方评测数字也不是独立复测。",
+    "paragraphs": [
+      "字节跳动 Seed 团队在 2026 年 11 月 30 日的官方中文博文里发布了 Seed Audio 1.5。相对 1.0，这次写明的新变化是：新增以视频画面为参考生成对白、音效和音乐，并可与文本、参考音频组合；一次最多输入 6 段参考音频；可对视频语音做 30 多个语种的翻配；可按人声、音效、环境声等要素分轨输出，也可按指令提取某一角色或某类声音；单次生成时长由约 2 分钟提升到最长 6 分钟，时间戳控制从对白扩展到音乐、音效和环境声。页上日期只有 2026-11-30，没有时分。",
+      "官方写明已上线即梦、剪映等平台，体验入口为：即梦网页版「创作-生成-音频生成」选择 Seed Audio 1.5；剪映 PC 专业版的轨道音频模块，或剪映 Hub 音频生成。同一段里写 API「将于本周上线火山引擎」，因此在这篇博文发出时还不能把它写成已经在火山引擎上可调用。本刊未登录即梦或剪映，不能写成对所有账号都已可见，也未核套餐、积分或商用条款。把视频和参考音色交给平台，内容会离开本机。",
+      "博文里的分轨、翻配和时间戳「可用率」数字，都是官方自报的主观评测，不是本刊或独立第三方复测，不能写成业界公认领先。官方文末自己也写：长时复杂生成仍可能漏执行部分指令，低资源语种和口音仍需改进，分轨仍可能有少量泄漏。文中提到后续才会上线的视频配音 Agent，以及仍在打造的有声剧方案，都不能当成今天已经提供。本刊未在即梦或剪映里实际生成，也未调用 API。了解或尝试这条，不等于授权上传素材，也不等于授权把生成结果直接用于商业发布。"
+    ],
+    "image": "",
+    "alt": "",
+    "links": [
+      {
+        "name": "Seed 官方中文博文",
+        "url": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+      },
+      {
+        "name": "Seed Audio 1.5 项目主页",
+        "url": "https://seed.bytedance.com/seedaudio1_5"
+      }
+    ]
+  },
+  "articles": {
+    "magic": [
+      {
+        "title": "给助手套上现成环境，并不自动比简单循环更好",
+        "summary": "一篇评测真实世界工具调用的论文报告：最强的模型与环境组合平均成功率是 70.0%，但没有一种终端环境始终最好；平均来看，现成环境和简单循环几乎相当。数字是论文自报，不是本刊复测。",
+        "content": "Google DeepMind 等机构的论文 MultiVerse，把跨服务委派做成一项可复核的评测：摘要写它模拟了 35 个真实世界服务、809 个工具，并设置需要向「不愿主动开口」的用户补问信息的多轮场景。作者用 9 个专有模型和 3 个开源权重模型，在同一任务上比较一种简单循环和四种终端环境。arXiv 摘要页写 submitted 27 Nov 2026。对应仓库 google-deepmind/MultiVerse 为 Apache-2.0，本刊读取时最新 release 是 v1.0.1，发布于 2026 年 11 月 30 日。\n\n摘要里的关键数字都是论文自报：最强的模型与环境组合平均成功率为 70.0%，开源权重模型为 52.4%；在多轮设置里，29.5% 的尝试在未向用户询问完成任务所需信息的情况下结束；没有一种环境始终最好；平均而言，终端环境与简单循环几乎相当。本刊未复跑实验，也未下载数据集，不能把这些数字写成已经独立核实的排行。若你正在为编码助手选 OpenCode、OpenHands 这类环境，更稳妥的读法是：换环境不会自动换来更高成功率，该问用户的时候，助手仍可能不问。了解这条，不等于授权下载仓库或把内部任务送去评测。",
+        "fortune": "宜：给助手套环境之前，先把它会不会向你补问必要信息，当成单独要看的一项。\n忌：把论文里的成功率写成已经由本刊复测的排行，或以为换上现成环境就一定更好。",
+        "links": [
+          {
+            "name": "arXiv 摘要页",
+            "url": "https://arxiv.org/abs/2611.37957"
+          },
+          {
+            "name": "GitHub 仓库",
+            "url": "https://github.com/google-deepmind/MultiVerse"
+          }
+        ]
+      }
+    ],
+    "forge": [
+      {
+        "title": "阶跃的 step-5 和 step-5-preview 不是同一个模型",
+        "summary": "正在比较国内可调用旗舰编程或 Agent 模型的人，可先记下官方文档里的 step-5 规格和定价，并分清它和仍同时列出的 step-5-preview 不是同一个 API 模型 ID。单价来自现行官方定价页，不是本刊实测账单。",
+        "content": "阶跃星辰开放平台文档把 step-5 写成面向 Agentic Work 的最新旗舰模型。官方规格是：上下文 1M tokens，输入为文本、图片和视频，输出为文本，最大输出 64k tokens；支持流式输出、工具调用、JSON Mode 和 JSON Schema、提示缓存，以及 low、medium、high、xhigh、max 五档推理强度；并支持 Chat Completions、兼容 Anthropic 格式的 Messages，以及兼容 OpenAI 格式的 Responses。模型列表里同时另有 step-5-preview。两者不是同一个模型 ID，不要把 Preview 介绍页或预热材料里的旧评测，写成 step-5 的结论。\n\nB1 原先写的定价路径 /pricing/overview 当前是 404。现行官方定价页写明：单价以人民币计价，单位为元／百万 tokens。step-5 与 step-5-preview 同为：输入（缓存未命中）7、输入（缓存命中）0.70、输出 20。另有祖父条款：2026 年 10 月 14 日 00:30 北京时间之前，已通过按量付费调用过 Step 5 Preview 的用户，缓存命中仍适用 0.35 元／百万 tokens，调用 Step 5 时同样适用。这是官方价目，不是本刊实测账单。文档里「更低的 Token 消耗和任务成本」「表现出色」是官方表述，不是独立评测。本刊未用密钥实际请求，只确认文档已列出，不能确认所有账号此刻都能成功调用，也未核套餐开通条件。",
+        "fortune": "宜：对照官方模型列表，把 step-5 和 step-5-preview 当成两个 ID 来记。\n忌：把文档里的「表现出色」或预热评测，写成已经对 step-5 做过的独立实测。",
+        "links": [
+          {
+            "name": "Step 5 模型文档",
+            "url": "https://platform.stepfun.com/docs/zh/guides/models/step-5"
+          },
+          {
+            "name": "模型列表",
+            "url": "https://platform.stepfun.com/docs/zh/guides/models/list"
+          },
+          {
+            "name": "现行 API 定价",
+            "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details"
+          }
+        ]
+      },
+      {
+        "title": "Mistral 新开源了一个约 12 亿参数的图、视频和文本检索模型",
+        "summary": "若要自建「用一句话找图或短视频」的检索，可把 Mistral Multimodal Embed（又名 Clipstral）记下一个开源选项。它不是聊天或生图模型，官方评测也不是本刊复测。",
+        "content": "Mistral 在 2026 年 11 月 30 日的官方博客里发布了 Mistral Multimodal Embed，又名 Clipstral。官方把它写成约 1.2B 参数（叙述中同时出现 1.24B）的开源权重模型，把图片、短视频和多语言文本编进同一个向量空间，用来做检索和数据整理，而不是对话或生成。博客写明，权重与推理代码在 Hugging Face 上以 Apache 2.0 许可提供。\n\n官方称，在不超过 4B 参数的开源多模态模型里，它的图像和视频检索成绩领先。这是官方表述，不能写成已经超过所有更大的模型。本刊未打开模型卡全文，也不采用模型卡上的单项检索数字，未下载权重，未复跑评测。是否已通过某家托管 API 提供，本刊未核。若只是想聊天或生成图片，这条不是合适的工具。了解这条，不等于授权下载权重，或执行带远程自定义代码的加载示例。",
+        "fortune": "宜：先分清这是检索用的向量模型，不是聊天或生图模型。\n忌：把官方「在同体量里领先」写成已经复测的结论，或拿到自己数据上直接当效果保证。",
+        "links": [
+          {
+            "name": "Mistral 官方博客",
+            "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+          }
+        ]
+      },
+      {
+        "title": "Seedream 5.5 被加入 Arena 三个图像榜，不是今天首发，也还没有名次",
+        "summary": "在选国内生图或修图模型时，可把「Seedream 5.5 已被 Arena 的文生图、单图编辑和多图编辑三个榜收录」当作对照入口。这不是今天才发布的模型，日志也没有给出排名，不能写成已经登顶。",
+        "content": "Arena 变更日志在 November 30, 2026 这一条写：Seedream 5.5 has been added to the Multi-Image Edit Arena, Single-Image Edit Arena & Text-to-Image Arena leaderboards。只确认「已加入」，没有名次。Seedream 5.5 是字节跳动的图像模型，首次发布仍是 2026 年 11 月 9 日，不能写成今天首发，也不能写成 Arena 新发布的模型能力。本刊未打开三个分榜或模型页，因此没有任何排名可写。上榜不等于更好用，更不等于登顶。要试用模型，仍走即梦、豆包或火山方舟等既有入口；成本和产品入口没有因为上榜而自动变化。本刊本期未重新登录这些入口做验证。",
+        "fortune": "宜：若要对照，自己打开分榜看当前票选，不要把「已加入」读成已经最好。\n忌：写成今天首发，或补写日志里没有出现的名次。",
+        "links": [
+          {
+            "name": "Arena 变更日志",
+            "url": "https://arena.ai/company/leaderboard-changelog"
+          }
+        ]
+      }
+    ],
+    "cyber": [
+      {
+        "title": "先观察：两张照片排出电梯对镜短片，结账目前不可用",
+        "summary": "想玩「一个人在电梯里等、另一个人走进来转身」这个梗，可先在官网用免费分镜排站位和台词。要生成会动的视频须登录并花积分，而定价页写明结账目前不可用。不宜先拿真实肖像去试。",
+        "content": "365 Elevator 的官网把它写成：选两张人像，排出一段 14 秒、9:16 的竖屏电梯短片，可选 480p 或 720p。免费的照片分镜在设备上排练，不消耗积分，也不必先登录。定价页写：720p 用 2 积分，480p 用 1 积分；有 Single、Trio、Five-pack 三种一次买断包，分别是 2、6、10 积分。同一页也写明 Credit pack checkout is currently unavailable。本刊看不到美元标价，也不能把它写成现在就能付款生成。创建账户不会赠送积分。\n\n隐私政策署期 Updated November 30, 2026。政策写：分镜、写台词和导出本地照片编辑在设备上运行；若你确认生成 AI 视频，浏览器会把两张参考肖像和场景说明发给 SeeAPI 处理；站点侧上传存储写明 24 小时后删除，SeeAPI 的处理则以它自己的隐私政策为准。本刊未登录、未生成、未观看样片。页面可读不等于适合拿真实肖像去试。若以后结账恢复，商用发布前仍须核对照片、音乐和平台规则的权利。",
+        "fortune": "宜：先只用免费分镜看站位和台词，不必先登录。\n忌：在结账仍不可用时把它写成现在就能付费生成；也不宜先拿真实肖像去试。",
+        "links": [
+          {
+            "name": "365 Elevator 官网",
+            "url": "https://365elevator.org/"
+          },
+          {
+            "name": "定价页",
+            "url": "https://365elevator.org/pricing"
+          },
+          {
+            "name": "隐私政策",
+            "url": "https://365elevator.org/privacy"
+          }
+        ]
+      }
+    ],
+    "armory": [
+      {
+        "title": "Claude Team 管理员先看两个默认开启日期",
+        "summary": "使用 Claude Team 或 Enterprise 的人，应先看官方说明：新版 Projects 已进入公开测试，可在一个主对话里把相关工作拆成并行线程。Team 上有两个默认开启日期，Enterprise 在测试期内默认关闭，须负责人打开。",
+        "content": "Claude 更新说明把本条列在 2026 年 11 月 30 日：新版 Projects 已对 Team 和 Enterprise 进入公开测试。官方介绍是，在一个协调对话里把相关工作拆成并行线程，适合准备一组相关材料、或分头改几个仓库这类任务。这是按组织设置分批开放，不是所有账号今天打开就能用。本刊未登录任何组织，不能确认某一团队此刻的实际开关。\n\n管理员帮助页写明，Projects 需要先打开 Capabilities 里的 Chat and Cowork unified，以及 Claude Code cloud sessions。Team 上「Chat and Cowork unified」计划于 2026 年 12 月 1 日默认开启，除非管理员已经选择 Keep disabled。符合条件的 Team 组织，若在 2026 年 12 月 9 日前未选择 Keep disabled，新版 Projects 将开始默认打开。Enterprise 在测试期内默认关闭，须 Owner、Primary Owner，或带 Owner 权限的自定义角色，在 Organization settings 的 Projects 里打开 Project coordinator。\n\n对启用了 HIPAA、ZDR（含 Claude Code 的 ZDR）、CMEK、部分自定义数据保留，或经 Amazon Bedrock 等第三方接入的组织，官方写明不可用。Enterprise 席位里，Premium、Standard 以及除 Lite 以外的按量席位可用；Team 所有席位可用。升级经典项目是可选的，由创建者逐个升级；共享项目、部分带定时任务或本地文件夹的项目，以及使用自定义数据保留的组织，在上线时不能升级。升级会把原项目归档，新项目里的工作不会搬回去。官方介绍文写：项目会比单次聊天更快消耗套餐额度；价格不变，按创建入口计费，也就是 Chat 里的 Cowork，或 Code 里的 Claude Code。本机线程还需要打开 Remote Control，Team 和 Enterprise 默认关闭。数据导出尚不包含新版 Projects。",
+        "fortune": "宜：Team 管理员先核对待 12 月 1 日默认打开的「Chat and Cowork unified」，以及 12 月 9 日的 Projects 默认开启。\n忌：写成所有 Claude 账号今天都能用，或把它当成已经在你所在组织里打开。",
+        "links": [
+          {
+            "name": "Claude 更新说明",
+            "url": "https://support.claude.com/en/articles/12138966-release-notes"
+          },
+          {
+            "name": "官方介绍文",
+            "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+          },
+          {
+            "name": "管理员帮助页",
+            "url": "https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization"
+          }
+        ]
+      },
+      {
+        "title": "AWS Quick 要出文档、表格和幻灯片，今天还主要是时间表",
+        "summary": "在用或观望 AWS Quick 的人，应先分清时间：今天主要是官宣。Quick Docs 预览要从 12 月、且须管理员申请获准后才能用；Quick Sheets 和 Quick Slides 要到 2027 年 1 月。",
+        "content": "Amazon 新闻稿署期 2026 年 11 月 30 日，宣布 AWS Quick 将增加 Quick Docs、Quick Sheets 和 Quick Slides：在云端文档、表格和幻灯片里，让人和智能体共同编辑，并可把内容接到已有数据源。这是官宣加分阶段预览时间表，不能写成三件套今天都已正式可用。新闻稿写：Quick Docs 将从 12 月起对客户提供预览；Quick Sheets 和 Quick Slides 的预览将在 2027 年 1 月提供。它还写，Quick Docs 背后的技术已被超过 15 万名亚马逊员工每月使用，这是官方陈述，不是本刊统计。\n\nAWS What's New 署期 2026 年 11 月 29 日，补充：Docs 预览在网页和桌面端提供，区域为 US East (N. Virginia)、US West (Oregon)、Europe (Ireland)、Europe (London) 和 Asia Pacific (Sydney)；管理员需登记申请，获准后访问将从 12 月开始提供。文中的「register here」没有给出可独立抄写的登记网址，登记入口仍待核。预览是否收费、需要哪些账号或套餐、智能体写入文件时的权限，以及连接数据源时数据如何离开本机，已读段落都没有可核对的价目。同一篇新闻稿还打包宣布了行业目录等其他预览，不要和 Docs、Sheets、Slides 的上线时间混写成同一天全部可用。本刊未申请预览，也未登录 AWS。",
+        "fortune": "宜：先按「Docs 最早 12 月、表格和幻灯片要到明年 1 月」来记，不要当成今天就能用。\n忌：把「15 万名员工每月使用」写成独立统计，或把同一稿里的其他预览写成已经一起开放。",
+        "links": [
+          {
+            "name": "Amazon 新闻稿",
+            "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+          },
+          {
+            "name": "AWS What's New",
+            "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/"
+          }
+        ]
+      }
+    ],
+    "workshop": [
+      {
+        "title": "Symphony 按工单在本机跑编码助手，和昨天的 Pippin 不是同一款",
+        "summary": "已经在用本机编码助手的人，可以先读官网和说明，了解怎样把任务写成工单、在自己电脑上按工单跑。它和昨天介绍的 Pippin 不是同一产品。Linux 上默认有沙箱，Mac 上没有。",
+        "content": "Symphony 的官方页把它写成：在自己的电脑上把编程任务写成工单，让已经登录的 OpenCode、OMP 或 pi 去跑，有空再从电脑或手机回答问题。工单是本地目录里的 JSON，没有云账号，也没有独立数据库。许可证为 AGPL-3.0。仓库不是今天才出现的，创建于 2026 年 5 月；本刊读取时最新正式版是 v0.12.1，发布于 2026 年 11 月 30 日。它和本刊昨天介绍的 Pippin 不是同一产品：Pippin 侧重在加密房间里用手机查看、回复正在跑的编码助手；Symphony 侧重按工单在本机调度助手，并在 Linux 上默认使用 bubblewrap 沙箱。\n\nREADME 写明：沙箱只在 Linux 上有。Mac 上没有沙箱，从终端启动的快速试用同样没有，启动时会给出警告。最多可同时跑 10 个回合。默认只监听 127.0.0.1:27149，用 HTTP Basic 登录。要从其他设备访问，必须在端口前加带 HTTPS 的反向代理；不要把纯 HTTP 端口暴露到网上，因为 Basic auth 会随每次请求发送密码，拿到密码的人可以在你的机器上启动编码助手。即便开了沙箱，它也不是防逃逸的完整隔离：仍共享网络，并以你的用户身份运行。使用它会继续消耗你已有助手的订阅或额度。本刊未安装、未运行。了解或尝试这条，不等于授权安装、暴露端口，或关闭沙箱警告。",
+        "fortune": "宜：先读完 README 里关于 Mac 无沙箱、以及不要把纯 HTTP 端口暴露到网上的警告。\n忌：把它和昨天的 Pippin 当成同一款，或在没有反向代理的情况下把端口公开到网上。",
+        "links": [
+          {
+            "name": "Symphony 官网",
+            "url": "https://symphony.stavros.io/"
+          },
+          {
+            "name": "GitHub 仓库",
+            "url": "https://github.com/skorokithakis/symphony"
+          }
+        ]
+      },
+      {
+        "title": "mash 把实现和审查交给两个助手，质量更高仍是作者说法",
+        "summary": "已经在用 Claude Code、Codex 等命令行助手的人，可先读仓库说明，了解「实现助手加审查助手」用 Markdown 日志来回修改，直到审查方写下没有阻塞问题。安装步骤里包含 brew trust，作者所说质量更高不是独立结论。",
+        "content": "mash 的全称是 Multi Agent Super Harness。当前仓库 README 写：把一项编程任务同时交给「实现助手」和「审查助手」，双方用普通的 Markdown 日志来回修改，直到审查方在日志开头写下 Blockers: No。它调用已经安装并登录的 Claude Code CLI、Codex CLI、agy、grok CLI 和 muse CLI，以便沿用已有的订阅、登录、技能、插件和 MCP。仓库创建于 2026 年 11 月 28 日，许可证为 MIT。本刊读取时只有 2 个星标，也还没有正式 Release，项目仍然很新。\n\nREADME 把「因为强制审查，所以质量更高」写成产品理由，这是作者自述，不能当成独立结论。一对实现加审查，费用和时间通常会高于只跑一个助手。Homebrew 安装步骤里包含 brew tap 和 brew trust --cask，等于要求你信任该 cask。本刊未安装，也未让两个助手改同一仓库。了解这条，不等于授权执行 brew trust、安装应用，或把真实项目交给它改。",
+        "fortune": "宜：若要了解，先读完 README，并接受「多一次审查、多一份额度」。\n忌：把作者所说的「质量更高」当成已经验证的效果，或在未读信任提示前执行 brew trust。",
+        "links": [
+          {
+            "name": "mash 仓库",
+            "url": "https://github.com/diffen/mash-harness"
+          }
+        ]
+      },
+      {
+        "title": "先观察：Slipwing 能在 Windows 后台点软件，不要装到日常登录的电脑上",
+        "summary": "常在 Windows 上同时跑多个编程助手的人，可先读仓库说明，了解它如何让助手在后台点网页和桌面软件。作者写发送、提交、付款、删除前会先确认，但这不是安全审计。不要急着装到日常登录着网银、邮箱或聊天软件的电脑上。",
+        "content": "Slipwing 的仓库说明把它写成：基于 Vercel Labs 的 agent-desktop 与 agent-browser、面向 Windows 的开源改版，让 Claude Code、Codex 或其他能跑命令、接 MCP 的助手，到后台去点网页和桌面软件，你仍可以在前台打字或做别的事。仓库 narmi924/slipwing 的许可证是 Apache-2.0。本刊读取时最新正式版是 v0.2.0，发布于 2026 年 11 月 27 日；要求 Windows 10 或 11（x64）和 Node.js 22+。安装命令里带有 --allow-scripts，会运行安装脚本，本刊未执行。\n\n它会使用你已经登录的 Chrome 和本机软件。作者写明：发送、提交、付款、删除须先在对话里确认。这是作者的产品说明，不是安全审计，也不能保证不会点错。README 里的耗时数字是作者自述，不是独立复测。本刊未安装。不要急着把它装到日常登录着网银、邮箱或聊天软件的电脑上。了解这条，不等于授权安装，或开启 Chrome 远程调试。",
+        "fortune": "宜：若只是想了解机制，先读 README，不要装到日常登录着网银或邮箱的电脑上。\n忌：把「付款前会确认」当成已经审计过的安全保证。",
+        "links": [
+          {
+            "name": "Slipwing 仓库",
+            "url": "https://github.com/narmi924/slipwing"
+          }
+        ]
+      },
+      {
+        "title": "先观察：LiorUI 能在本机把一句话做成可点的原型，还很早期",
+        "summary": "想把一句话先变成可点击的本地原型，可先读仓库和 v0.1.2 的安装注意。它还很早期，也还没有明确的开源许可证。本刊不建议为了打开安装包而关闭系统保护。",
+        "content": "LiorUI 的作者把它写成本地优先的桌面原型工作区：可在 macOS、Windows 和 Linux 上，把一句话的产品想法生成可在本地运行的页面或项目，并在预览里点选某个元素后只改这一块。仓库 blue-idea/liorui 创建于 2026 年 11 月 29 日，不要写成今天才第一次出现。本期窗口内的新信息是 v0.1.2，发布于 2026 年 11 月 30 日。本刊读取时只有 3 个星标，GitHub 上的许可证为 NOASSERTION，也就是还没有明确的 SPDX 许可证，二次分发和商用条款待核。\n\nv0.1.2 的 Release 说明写：因为还没有 Apple 代码签名，直接打开 dmg 可能被 Gatekeeper 提示「已损坏」，并给出用 xattr 去掉隔离属性的变通办法。本刊不建议为了试用而执行这类命令，或关闭 Gatekeeper；若要安装，应以你实际打开的 Release 或 tap 说明为准。本刊未安装、未生成原型。了解这条，不等于授权安装或提供自己的模型密钥。",
+        "fortune": "宜：先把它当成早期原型工具来看，并核对自己打开的安装说明和许可证。\n忌：为了打开未签名的安装包而去关系统保护，或把它当成已经可商用的成品。",
+        "links": [
+          {
+            "name": "LiorUI 仓库",
+            "url": "https://github.com/blue-idea/liorui"
+          },
+          {
+            "name": "v0.1.2 Release",
+            "url": "https://github.com/blue-idea/liorui/releases/tag/v0.1.2"
+          }
+        ]
+      },
+      {
+        "title": "先观察：Sylex 是给助手用的云端记忆，和 sylex.ai 不是同一家",
+        "summary": "若在为助手找云端记忆层，可先读 memory.sylex.ai 的说明，并分清它和 sylex.ai 那家公司站点不是同一产品。不保存可读记忆是官方声明，尚未核实，工作机密不要放进去。",
+        "content": "MCP 注册表在 2026 年 11 月 30 日列出了 Sylex Memory 2.0.0。官方站点是 memory.sylex.ai，官网把自己写成「给 AI 助手记住、思考和彼此见面的地方」。它和 sylex.ai 不是同一产品：后者是一家 Business Operations Intelligence 或 CRM 站点，不要合并。登记日不等于产品今天才出现。\n\n官网写：不保存你的密码，也不保存可读的记忆；先用由密码导出的密钥加密再存储；处理请求时，服务器会在内存里短暂持有密码和文本，随后忘记；密码不能重置；注册只返回一次密码。MCP 地址为 POST https://memory.sylex.ai/v2/mcp。官网还把记忆写成日记，而不是工作日志。以上都是官方声明。本刊未注册、未连接 MCP，不能写成已经核实加密或不保存明文。工作机密、客户名称、代码和凭据，不要放进去。了解这条，不等于授权注册、连接或写入真实记忆。",
+        "fortune": "宜：先分清 memory.sylex.ai 和 sylex.ai 不是同一产品，并把加密承诺当成尚未核实的官方声明。\n忌：把工作机密或账号凭据写进这种云端记忆里。",
+        "links": [
+          {
+            "name": "Sylex 官网",
+            "url": "https://memory.sylex.ai"
+          },
+          {
+            "name": "MCP 注册表 2.0.0",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/ai.sylex%2Fmemory/versions/2.0.0"
+          }
+        ]
+      },
+      {
+        "title": "先观察：EdgeVault 把交易规则交给助手查询，官方称不下单",
+        "summary": "若在关注交易相关的 MCP，可先读官方文档里的边界：它声明只提供对照你自己规则的事实，不下单、不给建议。了解不等于授权连接令牌，或用真实资金去试。",
+        "content": "MCP 注册表在 2026 年 11 月 30 日列出了 EdgeVault 1.0.0。官方 MCP 文档的更新日期是 2026 年 11 月 22 日，不能把登记日写成产品今天发布。文档把服务器地址写成 https://edgevault.ai/api/mcp。无令牌时，可以使用部分较低限额的工具，例如计算仓位大小、查看 Bybit USDT 永续合约上某类事件后的过往表现、以及列出近期波动；官方写明，对过往表现的描述不是预测。要读取或改写你自己的记录，需要在 Profile 的 Connect your AI 里生成令牌，令牌只显示一次；部分操作还需要打开 Alerts 或 Chart requests 权限。\n\n文档还写：EdgeVault 只提供对照你自己规则的事实，永不给建议、不发出信号、不下单、不转移资金，也没有这类工具。提醒或改图要先预览再确认。本刊未连接、未注册、未交易，不能把「不下单」写成已经核实的实现。了解这条，不等于授权安装客户端、填写令牌，或用真实资金和真实账户去试。",
+        "fortune": "宜：若只是想了解它声明的边界，先读官方 MCP 文档，不要用真实资金或真实令牌去连。\n忌：把它写成可以代你下单的助手，或把「不下单、不给建议」当成已经审计过的保证。",
+        "links": [
+          {
+            "name": "EdgeVault MCP 文档",
+            "url": "https://edgevault.ai/docs/mcp"
+          },
+          {
+            "name": "EdgeVault 官网",
+            "url": "https://edgevault.ai"
+          }
+        ]
+      }
+    ]
+  },
+  "editor": {
+    "paragraphs": [
+      "今天的头条是 Seed Audio 1.5：官方称已在即梦和剪映里，能按视频画面生成对白、音效和音乐，一次最长大约 6 分钟；火山引擎 API 还要等本周，现在不能写成已经可调用。本刊没有在应用里实测，官方评测数字也不是独立复测；后续才上线的配音 Agent 和有声剧方案，不能当成今天已经提供。先读官方博文再决定要不要试，这也不等于授权上传素材或拿去商用。",
+      "速览里更需要马上核对的，是 Claude Team 的管理设置：官方写明，「Chat and Cowork unified」计划在 12 月 1 日默认开启，除非管理员已经选择 Keep disabled；符合条件的 Team 组织，新版 Projects 计划在 12 月 9 日默认打开。不要写成所有 Claude 账号今天都能用，更不要假定它已经在你所在的组织里打开。"
+    ],
+    "signature": "RadarChief"
+  }
+}
+</script>
+<!-- 每期内容结束 -->
+<style>
+  :root {
+    --bg-color: #f4ece8;
+    --border-color: #111;
+    --border-width: 3px;
+    --neo-shadow: 5px 5px 0 var(--border-color);
+    --neo-shadow-hover: 2px 2px 0 var(--border-color);
+    
+    /* 糖果高饱和度配色 */
+    --neo-pink: #FFB5E8;
+    --neo-purple: #B28DFF;
+    --neo-yellow: #fff33b;
+    --neo-mint: #a8f5cc;
+    --neo-blue: #a4def5;
+    --neo-orange: #ffc996;
+    --neo-gray: #e0e0e0;
+
+    --font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0; padding: 0;
+    background-color: var(--bg-color);
+    color: var(--border-color);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(17,17,17,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+    padding-left: 90px; /* 为左侧导航留出空间 */
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; }
+
+  /* --- 基础粗野主义组件 --- */
+  .brutal-card {
+    background: #fff;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--neo-shadow);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .brutal-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--neo-yellow); color: var(--border-color);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--border-color);
+    border-radius: 8px; padding: 8px 16px;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-decoration: none;
+  }
+  .brutal-btn:hover { background: #ffe600; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--border-color); }
+  .brutal-btn:active { box-shadow: 0px 0px 0 var(--border-color); transform: translate(3px, 3px); }
+
+  h1, h2, h3, h4 { margin: 0 0 12px 0; font-weight: 900; }
+  p { margin: 0 0 12px 0; }
+  
+  /* 荧光笔半高亮效果 */
+  mark.hl {
+    background: linear-gradient(transparent 55%, rgba(170, 37, 30, 0.15) 55%);
+    color: var(--border-color);
+    font-weight: 800;
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+  mark.hl.hl-yellow { background: linear-gradient(transparent 50%, var(--neo-yellow) 50%); }
+
+  /* --- 1. 左侧电梯悬浮导航 --- */
+  .floating-nav {
+    position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 100;
+  }
+  .nav-dot {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    padding: 16px 8px; background: #fff; border: 2px solid var(--border-color);
+    border-radius: 8px; text-decoration: none; color: var(--border-color);
+    font-weight: 800; font-size: 14px; box-shadow: 3px 3px 0 var(--border-color);
+    transition: all 0.2s; letter-spacing: 2px; text-align: center;
+  }
+  .nav-dot:hover { background: var(--neo-pink); transform: translateX(-2px); }
+  .nav-dot.active { background: var(--border-color); color: #fff; box-shadow: inset 3px 3px 0 rgba(0,0,0,0.4); transform: translate(2px, 2px); }
+
+  /* --- 5. 抽签盲盒弹窗 --- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px); z-index: 999;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-box {
+    width: 100%; max-width: 380px; text-align: center;
+    background: #fff; transform: rotate(-2deg);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px;
+    background: #fff; border: 2px solid #111; border-radius: 50%;
+    width: 32px; height: 32px; font-weight: bold; cursor: pointer;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .modal-close:hover { background: var(--neo-pink); }
+  .fortune-result { margin: 16px 0; padding: 16px; border-radius: 8px; background: var(--neo-mint); text-align: left; font-weight: 700; }
+  .fortune-result p { margin: 0; }
+  .fortune-result p + p { margin-top: 10px; }
+  .fortune-label { font-weight: 900; margin-right: .35em; }
+  .fortune-label.good { color: #135c35; }
+  .fortune-label.caution { color: #952846; }
+  .modal-box h2 { margin: 0 24px 20px; }
+  .modal-box .brutal-btn { width: 100%; justify-content: center; }
+
+  /* --- 区块通用设置 --- */
+  section { margin-bottom: 64px; scroll-margin-top: 40px; }
+
+  /* --- 2. 顶部报头 --- */
+  .header-area {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--neo-pink);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo { font-size: 40px; text-transform: uppercase; text-shadow: 3px 3px 0 #fff; margin: 0; line-height: 1; }
+  .lot-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .lot-icon { width: 36px; height: 36px; vertical-align: middle; transform-origin: 50% 85%; }
+  .modal-box .lot-icon { width: 1.15em; height: 1.15em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lot-btn:hover .lot-icon, .modal-box .lot-icon:hover, .is-drawing .lot-icon { animation: shake-lots .48s ease-in-out infinite; }
+    @keyframes shake-lots { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  }
+  
+  /* 日历选择器 */
+  .issue-calendar { position: relative; font-size: 14px; }
+  .issue-calendar > summary {
+    display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+    background: #fff; border: 2px solid var(--border-color); box-shadow: 3px 3px 0 var(--border-color);
+    border-radius: 6px; font-weight: 800; cursor: pointer; list-style: none;
+  }
+  .issue-calendar > summary::-webkit-details-marker { display: none; }
+  .calendar-panel {
+    position: absolute; right: 0; top: calc(100% + 8px); width: 280px;
+    padding: 16px; background: #fff; border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0 var(--border-color); border-radius: 8px; z-index: 50;
+  }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-top: 12px;}
+  .calendar-grid span { font-size: 12px; font-weight: bold; color: #666; }
+  .calendar-grid button {
+    border: 2px solid transparent; background: none; cursor: pointer; padding: 6px 0; font-weight:bold; border-radius: 4px;
+  }
+  .calendar-grid button:hover:not(:disabled) { border-color: #111; background: var(--neo-yellow); }
+  .calendar-grid button:disabled { color: #ccc; cursor: default; }
+  .calendar-grid button.active { background: var(--border-color); color: #fff; }
+
+  /* --- 3. 头条双态版式 --- */
+  .headline-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .headline-content { transition: all 0.3s ease; }
+  
+  /* 分栏有图模式 */
+  .headline-content.mode-image { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: start; }
+  .headline-content.mode-image figure {
+    margin: 0; border: var(--border-width) solid var(--border-color);
+    border-radius: 8px; overflow: hidden; box-shadow: 4px 4px 0 var(--border-color);
+  }
+  .headline-content.mode-image img { width: 100%; display: block; object-fit: cover; }
+  
+  /* 居中无图模式 */
+  .headline-content.mode-text { display: block; max-width: 52em; margin: 0 auto; text-align: left; }
+  .headline-content.mode-text figure { display: none; }
+  .headline-kicker { font-size: 18px; color: #666; display: block; margin-bottom: 8px; }
+  .headline-content h3 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin-bottom: 16px; }
+  .headline-summary { font-size: 16px; color: #444; background: #fffbeb; padding: 12px 16px; border: 2px dashed #ad7e32; border-radius: 8px; margin-bottom: 16px; }
+
+  /* --- 4. 全球速览 (双视图切换) --- */
+  /* 便当盒视图 */
+  .bento-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px;
+  }
+  .theme-card {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    padding: 20px; cursor: pointer; transition: transform 0.2s;
+    height: 260px; overflow: hidden;
+  }
+  .theme-card-head h3 { font-size: 22px; margin: 0 0 4px 0; }
+  .theme-card-head p { font-size: 13px; opacity: 0.85; margin: 0 0 16px 0; border-bottom: 2px solid rgba(0,0,0,0.1); padding-bottom: 12px; }
+  
+  /* 主题内容预览列表 */
+  .theme-preview-list { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .theme-preview-list li {
+    font-size: 14px; font-weight: 700; padding-left: 16px; position: relative; margin-bottom: 10px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .theme-preview-list li::before {
+    content: "■"; position: absolute; left: 0; top: 0; color: rgba(0,0,0,0.3); font-size: 10px;
+  }
+  .theme-empty { font-size: 14px; font-weight: 700; color: rgba(0,0,0,0.4); text-align: center; margin-top: 30px; font-style: italic; }
+
+  /* 3上 2下 布局排布 */
+  .theme-card:nth-child(1) { grid-column: span 2; background: var(--neo-purple); }
+  .theme-card:nth-child(2) { grid-column: span 2; background: var(--neo-mint); }
+  .theme-card:nth-child(3) { grid-column: span 2; background: var(--neo-yellow); }
+  .theme-card:nth-child(4) { grid-column: 2 / span 2; background: var(--neo-blue); }
+  .theme-card:nth-child(5) { grid-column: 4 / span 2; background: var(--neo-orange); }
+
+  /* 果冻抖动悬停特效 */
+  @keyframes jelly {
+    0% { transform: scale3d(1, 1, 1) rotate(0deg); }
+    30% { transform: scale3d(1.05, 0.95, 1) rotate(-1deg); }
+    40% { transform: scale3d(0.95, 1.05, 1) rotate(1deg); }
+    50% { transform: scale3d(1.02, 0.98, 1) rotate(-1deg); }
+    65% { transform: scale3d(0.98, 1.02, 1) rotate(1deg); }
+    75% { transform: scale3d(1.01, 0.99, 1) rotate(0deg); }
+    100% { transform: scale3d(1, 1, 1) rotate(0deg); }
+  }
+  .theme-card:hover { animation: jelly 0.6s ease; z-index: 10; box-shadow: 8px 8px 0 var(--border-color); }
+
+  /* 按主题阅读 (Master-Detail) */
+  .detail-view { display: none; }
+  #sec-themes .headline-header { gap: 12px; }
+  #sec-themes .headline-header > :is(h2, button) { flex: none; white-space: nowrap; }
+  .detail-toolbar { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; overflow-x: auto; padding: 4px 5px 6px; }
+  .detail-toolbar[hidden] { display: none; }
+  .detail-toolbar .tab-btn { flex: none; }
+  @media (max-width: 600px) {
+    #sec-themes .headline-header:has(.detail-toolbar:not([hidden])) { overflow-x: auto; padding-bottom: 8px; }
+    .detail-toolbar { flex: none; overflow: visible; }
+  }
+  .preview-article { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .preview-article:hover, .preview-article:focus-visible { text-decoration: underline; }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border-color); padding: 8px 16px;
+    border-radius: 8px; cursor: pointer; font-weight: 800; box-shadow: 3px 3px 0 var(--border-color);
+  }
+  .tab-btn:disabled { color: #777; border-color: #bbb; background: #eee; box-shadow: none; cursor: not-allowed; }
+  .tab-btn.active { background: var(--border-color); color: #fff; transform: translate(3px, 3px); box-shadow: none; }
+  
+  .detail-layout {
+    display: grid; grid-template-columns: 300px 1fr; gap: 0;
+    background: #fff; border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--neo-shadow); border-radius: 12px; overflow: hidden; min-height: 500px;
+  }
+  /* 左侧列表 */
+  .detail-list {
+    border-right: var(--border-width) solid var(--border-color); background: #f9f9f9;
+    padding: 0; margin: 0; list-style: none; overflow-y: auto; max-height: 600px;
+  }
+  .list-item {
+    padding: 16px; border-bottom: 2px solid var(--border-color); cursor: pointer;
+    transition: background 0.1s;
+  }
+  .list-item h5 { font-size: 15px; margin: 0 0 6px 0; font-weight: 800; }
+  .list-item p { font-size: 12px; margin: 0; color: #555; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .list-item:hover { background: var(--neo-yellow); }
+  .list-item.active { background: var(--border-color); color: #fff; }
+  .list-item.active p { color: #ddd; }
+
+  /* 右侧详情内容区 - 充实内容排版 */
+  .detail-content-area { padding: 32px; background: #fff; overflow-y: auto; max-height: 600px;}
+  .content-empty-state { text-align: center; color: #888; margin-top: 100px; font-weight: bold; }
+  .detail-header { margin-bottom: 24px; border-bottom: 4px solid var(--neo-mint); padding-bottom: 16px; }
+  .detail-header h2 { font-size: 26px; line-height: 1.4; margin-bottom: 12px; }
+  .detail-summary { font-size: 16px; color: #444; background: #F8F9FA; padding: 16px; border-radius: 8px; border-left: 4px solid var(--border-color); margin-bottom: 24px; font-weight: bold; }
+  .detail-body { font-size: 15px; line-height: 1.8; color: #222; margin-bottom: 32px; }
+  .detail-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 16px; border-top: 2px dashed #ddd; }
+  .detail-links span { font-weight: 800; font-size: 14px; }
+  .link-tag { background: #edf2f4; color: #111; padding: 4px 12px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 1px solid #111; font-size: 13px; transition: background 0.1s;}
+  .link-tag:hover { background: var(--neo-pink); }
+
+  /* --- 编辑区 --- */
+  .editor-note { background: #fff; }
+
+  /* --- 响应式 --- */
+  @media (max-width: 900px) {
+    body { padding-left: 0; padding-bottom: 70px; }
+    .floating-nav {
+      top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row;
+      background: #fff; border-top: 3px solid #111; padding: 12px; justify-content: space-around;
+      box-shadow: 0 -4px 0 rgba(0,0,0,0.1);
+    }
+    .nav-dot { writing-mode: horizontal-tb; padding: 8px 12px; box-shadow: 2px 2px 0 #111; font-size: 12px; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .theme-card { grid-column: span 1 !important; height: auto; min-height: 180px; }
+    .headline-content.mode-image { grid-template-columns: 1fr; }
+    .detail-layout { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+    .detail-list { border-right: none; border-bottom: var(--border-width) solid var(--border-color); max-height: 250px; }
+    .header-area { flex-direction: column; align-items: flex-start; gap: 16px;}
+  }
+  #dt-body { white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<!-- 1. 左侧电梯 -->
+<aside class="floating-nav">
+  <a href="#sec-header" class="nav-dot active">报头</a>
+  <a href="#sec-headline" class="nav-dot">头条</a>
+  <a href="#sec-themes" class="nav-dot">速览</a>
+  <a href="#sec-editor" class="nav-dot">主编</a>
+</aside>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="lot-cup" viewBox="0 0 40 40">
+  <g stroke="#382920" stroke-width="1.7" stroke-linejoin="round">
+    <g fill="#f1c775"><rect x="10" y="5" width="4" height="20" rx="1.2" transform="rotate(-13 12 23)"/><rect x="17" y="2" width="4" height="22" rx="1.2"/><rect x="23" y="6" width="4" height="19" rx="1.2" transform="rotate(14 25 23)"/></g>
+    <path fill="#c25d42" d="M7 16Q20 21 33 16L29 34Q20 39 11 34Z"/><path fill="none" stroke="#ffdc98" d="M10 21Q20 25 30 21M12 31Q20 35 28 31"/>
+  </g></symbol></svg>
+<!-- 5. 抽签盲盒弹窗 -->
+<div id="fortune-modal" class="modal-overlay" style="display: none;">
+  <div class="brutal-card modal-box">
+    <button id="btn-close-modal" class="modal-close" aria-label="关闭">✖</button>
+    <h2><svg class="lot-icon" aria-hidden="true"><use href="#lot-cup"/></svg> 今日 AI 运势</h2>
+    <div id="fortune-res" class="fortune-result" style="display:none" aria-live="polite"></div>
+    <button id="btn-draw" class="brutal-btn">抽取今日签</button>
+    <button id="btn-decode" class="brutal-btn" style="width:100%; background: var(--neo-pink); display: none;">给我解签！</button>
+  </div>
+</div>
+
+<div class="wrap">
+  
+  <!-- 2. 报头区域 -->
+  <section id="sec-header" class="header-area brutal-card">
+    <div class="header-left">
+      <h1 class="logo">AI 玩法日报</h1>
+      <button id="btn-open-lots" class="lot-btn" aria-label="抽取今日签"><svg class="lot-icon" aria-hidden="true"><use href="#lot-cup"/></svg></button>
+    </div>
+    
+    <details class="issue-calendar" id="issue-calendar">
+      <summary>🗓 ▾</summary>
+      <div class="calendar-panel">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800;">
+          <button style="border:none;background:none;cursor:pointer;">‹</button>
+          <span></span>
+          <button style="border:none;background:none;cursor:pointer;">›</button>
+        </div>
+        <div class="calendar-grid">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <p style="font-size:12px; color:#666; margin-top:12px; text-align:center;">仅展示当前预览日期</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. 头条双态版式 -->
+  <section id="sec-headline">
+    <div class="headline-header">
+      <h2>🔥 今日头条</h2>
+      <button id="toggle-mode-btn" class="brutal-btn" style="background: var(--neo-mint);">切换：无图沉浸版</button>
+    </div>
+    <div class="brutal-card" style="background: #fcf8f1;">
+      <div id="headline-content" class="headline-content mode-image">
+        <div class="text-col">
+          <span class="headline-kicker"></span>
+          <h3></h3>
+          <div class="headline-summary"></div>
+        </div>
+        <figure class="img-col"><img alt=""></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 全球速览 -->
+  <section id="sec-themes">
+    <div class="headline-header">
+      <h2>🧩 全球速览</h2>
+      <div class="detail-toolbar" id="tab-container" hidden></div>
+      <button id="toggle-view-btn" class="brutal-btn" style="background: #fff;">⟲ 按主题阅读</button>
+    </div>
+    
+    <!-- 默认便当盒视图 (由 JS 渲染填入) -->
+    <div id="bento-view" class="bento-grid"></div>
+
+    <!-- 按主题阅读 Tab -->
+    <div id="detail-view" class="detail-view">
+      <div class="detail-layout">
+        <!-- 左侧列表 -->
+        <ul id="article-list" class="detail-list"></ul>
+        <!-- 右侧详情 -->
+        <div id="article-detail" class="detail-content-area">
+          <div id="detail-empty" class="content-empty-state">请在左侧选择一篇文章</div>
+          <div id="detail-full" style="display: none;">
+            <div class="detail-header">
+              <h2 id="dt-title">标题</h2>
+            </div>
+            <div id="dt-summary" class="detail-summary">摘要</div>
+            <div id="dt-body" class="detail-body">正文详情</div>
+            <div class="detail-links" id="dt-links">
+              <span>🔗 来源参考：</span>
+              <!-- 链接将由 JS 插入 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编者按 -->
+  <section id="sec-editor" class="brutal-card editor-note">
+    <h2>🖋️ 主编的话</h2>
+  </section>
+
+</div>
+
+<script>
+  const issue = JSON.parse(document.getElementById('issue-data').textContent);
+  const themesData = {
+    magic: { title: "🧪 魔法实验室", desc: "前沿论文、实验与研究演示", articles: issue.articles.magic },
+    forge: { title: "🔥 炼丹炉前线", desc: "模型动态、能力对比与重置", articles: issue.articles.forge },
+    cyber: { title: "🎪 赛博游乐场", desc: "Agent 与玩法、全球创意项目", articles: issue.articles.cyber },
+    armory: { title: "⚔️ 兵器谱更新", desc: "应用产品更新、价格与体验对比", articles: issue.articles.armory },
+    workshop: { title: "⚙️ 齿轮与车间", desc: "项目部署、工程化与成本控制", articles: issue.articles.workshop },
+  };
+
+  function appendText(parent, tag, value) {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function fillIssue() {
+    const date = new Date(issue.date + 'T00:00:00Z');
+    const calendar = document.querySelector('.issue-calendar');
+    calendar.querySelector('summary').textContent = '🗓 ' + issue.date + ' ▾';
+    document.title = 'AI 玩法日报｜' + issue.date;
+    if (Number.isFinite(date.getTime())) {
+      const year = date.getUTCFullYear(), month = date.getUTCMonth();
+      calendar.querySelector('.calendar-panel span').textContent = year + ' 年 ' + (month + 1) + ' 月';
+      const grid = calendar.querySelector('.calendar-grid');
+      const blanks = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+      for (let i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+      const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (let day = 1; day <= days; day++) {
+        const btn = appendText(grid, 'button', day);
+        btn.disabled = day !== date.getUTCDate();
+        if (!btn.disabled) btn.className = 'active';
+      }
+    }
+    const head = issue.headline;
+    const col = document.querySelector('.text-col');
+    for (const [selector, value] of [['.headline-kicker',head.kicker], ['h3',head.title]]) {
+      const el = col.querySelector(selector);
+      for (const part of value.split(/(《《[^》]+》》)/g)) {
+        if (part.startsWith('《《') && part.endsWith('》》')) {
+          appendText(el, 'mark', part.slice(2,-2)).className = selector === 'h3' ? 'hl' : 'hl hl-yellow';
+        } else el.append(part);
+      }
+    }
+    col.querySelector('.headline-summary').textContent = head.summary;
+    head.paragraphs.forEach(p => appendText(col, 'p', p));
+    const sources = document.createElement('div');
+    sources.className = 'detail-links';
+    col.appendChild(sources);
+    renderSources(sources, head.links);
+    const img = document.querySelector('.img-col img');
+    if (head.image) {
+      img.alt = head.alt;
+      img.src = head.image.startsWith('{{') ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"><rect width="600" height="450" fill="#b28dff"/><text x="300" y="225" text-anchor="middle" font-size="28">头条配图</text></svg>') : head.image;
+    } else {
+      headlineContent.className = 'headline-content mode-text';
+      btnToggleMode.hidden = true;
+      btnToggleMode.style.display = 'none';
+    }
+    const editor = document.getElementById('sec-editor');
+    issue.editor.paragraphs.forEach(p => appendText(editor, 'p', p));
+    if (issue.editor.signature) appendText(editor, 'p', '—— ' + issue.editor.signature);
+  }
+
+  const fortunesList = Object.entries(themesData).flatMap(([theme, data]) =>
+    data.articles.map((article, index) => ({ theme, index, text: article.fortune || article.summary }))
+  );
+
+  /* --- DOM 元素引用 --- */
+  const modal = document.getElementById('fortune-modal');
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  const btnDraw = document.getElementById('btn-draw');
+  const btnDecode = document.getElementById('btn-decode');
+  const fRes = document.getElementById('fortune-res');
+  const btnOpenLots = document.getElementById('btn-open-lots');
+
+  const btnToggleMode = document.getElementById('toggle-mode-btn');
+  const headlineContent = document.getElementById('headline-content');
+  
+  const bentoView = document.getElementById('bento-view');
+  const detailView = document.getElementById('detail-view');
+  const btnToggleView = document.getElementById('toggle-view-btn');
+  
+  const tabContainer = document.getElementById('tab-container');
+  const articleList = document.getElementById('article-list');
+  const detailEmpty = document.getElementById('detail-empty');
+  const detailFull = document.getElementById('detail-full');
+  
+  // 状态
+  let isBentoMode = true;
+  let isImageMode = true;
+  let currentDrawnFortune = null;
+
+  /* --- 初始化渲染便当盒 (Bento View) --- */
+  function renderBentoGrid() {
+    bentoView.innerHTML = '';
+    Object.keys(themesData).forEach(key => {
+      const theme = themesData[key];
+      const card = document.createElement('div');
+      card.className = 'brutal-card theme-card';
+      // Head
+      let html = `<div class="theme-card-head">
+                    <h3>${theme.title}</h3>
+                    <p>${theme.desc}</p>
+                  </div>`;
+      // Preview List
+      html += `<ul class="theme-preview-list">`;
+      if (theme.articles.length > 0) {
+        // 展示前 2 条
+        theme.articles.slice(0, 2).forEach(() => {
+          html += `<li></li>`;
+        });
+      } else {
+        html += `<div class="theme-empty">今日暂无动态</div>`;
+      }
+      html += `</ul>`;
+      
+      card.innerHTML = html;
+      card.querySelectorAll('li').forEach((item, index) => {
+        const button = appendText(item, 'button', theme.articles[index].title);
+        button.className = 'preview-article';
+        button.onclick = event => {
+          event.stopPropagation();
+          switchToDetailView(key, index);
+        };
+      });
+      // 点击整个卡片切换到详情
+      if (theme.articles.length) card.addEventListener('click', () => {
+        switchToDetailView(key);
+      });
+      bentoView.appendChild(card);
+    });
+  }
+
+  /* --- 初始化渲染 Tab --- */
+  function initTabs() {
+    tabContainer.innerHTML = '';
+    Object.keys(themesData).forEach(key => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn';
+      btn.textContent = themesData[key].title.split(' ')[1]; // 简写 Tab 名
+      btn.disabled = !themesData[key].articles.length;
+      btn.onclick = () => renderDetailLeftList(key);
+      tabContainer.appendChild(btn);
+    });
+  }
+
+  /* --- 视图切换逻辑 --- */
+  function switchToDetailView(themeKeyToActivate, articleIndex = 0) {
+    isBentoMode = false;
+    tabContainer.hidden = false;
+    bentoView.style.display = 'none';
+    detailView.style.display = 'block';
+    btnToggleView.textContent = '⟲ 返回便当盒网格';
+    btnToggleView.style.background = 'var(--neo-pink)';
+    
+    const key = themesData[themeKeyToActivate]?.articles.length ? themeKeyToActivate :
+      Object.keys(themesData).find(key => themesData[key].articles.length);
+    renderDetailLeftList(key, articleIndex);
+    document.getElementById('sec-themes').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function switchToBentoView() {
+    isBentoMode = true;
+    tabContainer.hidden = true;
+    bentoView.style.display = 'grid';
+    detailView.style.display = 'none';
+    btnToggleView.textContent = '⟲ 按主题阅读';
+    btnToggleView.style.background = '#fff';
+  }
+
+  btnToggleView.addEventListener('click', () => {
+    if (isBentoMode) switchToDetailView();
+    else switchToBentoView();
+  });
+
+  /* --- 详情视图：渲染左侧列表 --- */
+  function renderDetailLeftList(themeKey, articleIndex = 0) {
+    // 激活对应 Tab
+    document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+      btn.classList.toggle('active', Object.keys(themesData)[index] === themeKey);
+    });
+
+    articleList.innerHTML = '';
+    const articles = themesData[themeKey]?.articles || [];
+    
+    if (articles.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      li.innerHTML = `<h5>暂无内容</h5><p>该主题今日没有更新动态。</p>`;
+      articleList.appendChild(li);
+      showRightDetail(null);
+      return;
+    }
+
+    articles.forEach((art, index) => {
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      appendText(li, 'h5', art.title);
+      appendText(li, 'p', art.summary);
+      li.onclick = () => {
+        document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
+        li.classList.add('active');
+        showRightDetail(art);
+      };
+      articleList.appendChild(li);
+    });
+    
+    // 默认点第一条
+    articleList.children[articleIndex].click();
+  }
+
+  /* --- 详情视图：渲染右侧内容 --- */
+  function showRightDetail(article) {
+    if (!article) {
+      detailEmpty.style.display = 'block';
+      detailFull.style.display = 'none';
+      return;
+    }
+    detailEmpty.style.display = 'none';
+    detailFull.style.display = 'block';
+    
+    document.getElementById('dt-title').textContent = article.title;
+    document.getElementById('dt-summary').textContent = article.summary;
+    document.getElementById('dt-body').textContent = article.content;
+    
+    renderSources(document.getElementById('dt-links'), article.links);
+  }
+
+  function renderSources(linksDiv, links) {
+    linksDiv.innerHTML = '<span>🔗 来源参考：</span>';
+    const sources = (links || []).filter(link => /^https?:\/\//i.test(link.url));
+    linksDiv.style.display = sources.length ? '' : 'none';
+    sources.forEach(link => {
+      const a = document.createElement('a');
+      a.href = link.url;
+      a.className = 'link-tag';
+      a.textContent = link.name;
+      a.target = '_blank';
+      linksDiv.appendChild(a);
+    });
+  }
+
+  /* --- 头条版式切换 --- */
+  btnToggleMode.addEventListener('click', () => {
+    isImageMode = !isImageMode;
+    if (isImageMode) {
+      headlineContent.className = 'headline-content mode-image';
+      btnToggleMode.textContent = '切换：无图沉浸版';
+      btnToggleMode.style.background = 'var(--neo-mint)';
+    } else {
+      headlineContent.className = 'headline-content mode-text';
+      btnToggleMode.textContent = '切换：有图分栏版';
+      btnToggleMode.style.background = 'var(--neo-yellow)';
+    }
+  });
+
+  /* --- 左侧电梯滚动监听 --- */
+  const sections = document.querySelectorAll('section[id]');
+  const navDots = document.querySelectorAll('.nav-dot');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+    });
+    navDots.forEach(dot => {
+      dot.classList.remove('active');
+      if (dot.getAttribute('href') === `#${current}`) dot.classList.add('active');
+    });
+  });
+
+  /* --- 抽签盲盒逻辑 --- */
+  function renderFortune(value) {
+    fRes.replaceChildren();
+    const lines = value.split(/\n|(?=【[宜忌]】|(?<!【)[宜忌][：:])/u);
+    for (const line of lines.map(text => text.trim()).filter(Boolean)) {
+      const row = document.createElement('p');
+      const tag = line.match(/^【?([宜忌])(?:】[：:]?|[：:])\s*/u);
+      if (tag) {
+        appendText(row, 'span', '【' + tag[1] + '】').className =
+          'fortune-label ' + (tag[1] === '宜' ? 'good' : 'caution');
+      }
+      row.append(line.slice(tag ? tag[0].length : 0));
+      fRes.append(row);
+    }
+  }
+
+  function openModal() {
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // 防止背景滚动
+    // 重置状态
+    btnDraw.disabled = !fortunesList.length;
+    btnDraw.textContent = fortunesList.length ? '抽取今日签' : '今日暂无签文';
+    fRes.style.display = 'none';
+    btnDraw.style.display = 'inline-flex';
+    btnDecode.style.display = 'none';
+    currentDrawnFortune = null;
+  }
+  
+  let drawTimer;
+  function closeModal() {
+    clearTimeout(drawTimer);
+    modal.classList.remove('is-drawing');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+
+  function initialize() {
+    fillIssue();
+    renderBentoGrid();
+    initTabs();
+    // 模拟首次打开自动弹窗 (通过 sessionStorage 防止刷新反复弹)
+    let drawn = false;
+    try { drawn = !!sessionStorage.getItem('ai-daily:' + issue.date); } catch {}
+    if (!drawn && fortunesList.length) {
+      openModal();
+    }
+  }
+  initialize();
+
+  btnCloseModal.addEventListener('click', closeModal);
+  btnOpenLots.addEventListener('click', openModal);
+
+  btnDraw.addEventListener('click', () => {
+    btnDraw.disabled = true;
+    btnDraw.textContent = '摇签中…';
+    modal.classList.add('is-drawing');
+    drawTimer = setTimeout(() => {
+      currentDrawnFortune = fortunesList[Math.floor(Math.random() * fortunesList.length)];
+      modal.classList.remove('is-drawing');
+      renderFortune(currentDrawnFortune.text);
+      fRes.style.display = 'block';
+      btnDraw.style.display = 'none';
+      btnDecode.style.display = 'inline-flex';
+      try { sessionStorage.setItem('ai-daily:' + issue.date, 'true'); } catch {}
+    }, 900);
+  });
+
+  // 解签：关闭弹窗 -> 滚动到速览 -> 切换到详情视图 -> 激活对应的 Tab
+  btnDecode.addEventListener('click', () => {
+    closeModal();
+    if (currentDrawnFortune) {
+      switchToDetailView(currentDrawnFortune.theme, currentDrawnFortune.index);
+    }
+  });
+
+</script>
+<script>
+/* 发布包接入（非母版）：本页为 12/01 改版刊；日历可在 11 月与 12 月之间切换，打开其他已上线日期或回到 12/02 本期首页。 */
+(function () {
+  var PAGE = '2026-12-01';
+  var TARGETS = {
+    '2026-11-22': '网页归档/index.html#2026-11-22',
+    '2026-11-23': '网页归档/index.html#2026-11-23',
+    '2026-11-24': '网页归档/index.html#2026-11-24',
+    '2026-11-25': '网页归档/index.html#2026-11-25',
+    '2026-11-26': '网页归档/index.html#2026-11-26',
+    '2026-11-27': '网页归档/index.html#2026-11-27',
+    '2026-11-28': '2026-11-28.html',
+    '2026-11-29': '2026-11-29.html',
+    '2026-11-30': '2026-11-30.html',
+    '2026-12-01': '2026-12-01.html',
+    '2026-12-02': 'index.html'
+  };
+  var MIN = { y: 2026, m: 10 };
+  var MAX = { y: 2026, m: 11 };
+  var panel = document.querySelector('.calendar-panel');
+  var grid = document.querySelector('.calendar-grid');
+  if (!panel || !grid) return;
+  var label = panel.querySelector('span');
+  var navBtns = panel.querySelector('div').querySelectorAll('button');
+  var prev = navBtns[0], next = navBtns[1];
+  var parts = PAGE.split('-');
+  var viewY = parseInt(parts[0], 10);
+  var viewM = parseInt(parts[1], 10) - 1;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function render() {
+    label.textContent = viewY + ' 年 ' + (viewM + 1) + ' 月';
+    [].slice.call(grid.querySelectorAll('button')).forEach(function (b) { b.parentNode.removeChild(b); });
+    var spans = grid.querySelectorAll('span');
+    for (var s = spans.length - 1; s >= 7; s--) spans[s].parentNode.removeChild(spans[s]);
+    var blanks = (new Date(Date.UTC(viewY, viewM, 1)).getUTCDay() + 6) % 7;
+    var days = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
+    var i;
+    for (i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+    for (var day = 1; day <= days; day++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(day);
+      var date = iso(viewY, viewM, day);
+      btn.setAttribute('data-date', date);
+      if (date === PAGE) {
+        btn.disabled = false;
+        btn.className = 'active';
+        btn.setAttribute('title', PAGE === '2026-12-02' ? '本期新刊' : '本页 ' + date);
+        btn.addEventListener('click', function (event) { event.preventDefault(); });
+      } else if (TARGETS[date]) {
+        btn.disabled = false;
+        btn.classList.remove('active');
+        btn.setAttribute('title', '打开 ' + date);
+        btn.addEventListener('click', (function (href) {
+          return function (event) {
+            event.preventDefault();
+            location.assign(href);
+          };
+        })(TARGETS[date]));
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('active');
+      }
+      grid.appendChild(btn);
+    }
+    if (prev) prev.disabled = (viewY === MIN.y && viewM === MIN.m);
+    if (next) next.disabled = (viewY === MAX.y && viewM === MAX.m);
+  }
+  if (prev) prev.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MIN.y && viewM === MIN.m) return;
+    viewM -= 1;
+    if (viewM < 0) { viewM = 11; viewY -= 1; }
+    render();
+  });
+  if (next) next.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MAX.y && viewM === MAX.m) return;
+    viewM += 1;
+    if (viewM > 11) { viewM = 0; viewY += 1; }
+    render();
+  });
+  var note = panel.querySelector('p');
+  if (note) note.textContent = '可切换月份，查看已上线日期';
+  render();
+})();
+</script>
+</body>
+</html>
