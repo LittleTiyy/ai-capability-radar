@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script>
-/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29、#2026-11-30 打开对应改版刊；#2026-12-01 打开 12/01 刊；#2026-12-02 打开 12/02 刊；#2026-12-03 回到本期首页；#2026-11-28 留在本页。 */
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-29、#2026-11-30 打开对应改版刊；#2026-12-01 打开 12/01 刊；#2026-12-02 打开 12/02 刊；#2026-12-03 打开 12/03 刊；#2026-12-04 回到本期首页；#2026-11-28 留在本页。 */
 (function () {
   var hash = location.hash.slice(1);
   var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
@@ -17,6 +17,8 @@
   } else if (hash === '2026-12-02') {
     location.replace('2026-12-02.html');
   } else if (hash === '2026-12-03') {
+    location.replace('2026-12-03.html');
+  } else if (hash === '2026-12-04') {
     location.replace('index.html');
   }
 })();
@@ -952,7 +954,7 @@
 </script>
 
 <script>
-/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可在 11 月与 12 月之间切换，打开其他已上线日期或回到 12/03 本期首页。 */
+/* 发布包接入（非母版）：本页为 11/28 改版刊；日历可在 11 月与 12 月之间切换，打开其他已上线日期或回到 12/04 本期首页。 */
 (function () {
   var PAGE = '2026-11-28';
   var TARGETS = {
@@ -967,7 +969,8 @@
     '2026-11-30': '2026-11-30.html',
     '2026-12-01': '2026-12-01.html',
     '2026-12-02': '2026-12-02.html',
-    '2026-12-03': 'index.html'
+    '2026-12-03': '2026-12-03.html',
+    '2026-12-04': 'index.html'
   };
   var MIN = { y: 2026, m: 10 };
   var MAX = { y: 2026, m: 11 };
@@ -1000,7 +1003,7 @@
       if (date === PAGE) {
         btn.disabled = false;
         btn.className = 'active';
-        btn.setAttribute('title', PAGE === '2026-12-03' ? '本期新刊' : '本页 ' + date);
+        btn.setAttribute('title', PAGE === '2026-12-04' ? '本期新刊' : '本页 ' + date);
         btn.addEventListener('click', function (event) { event.preventDefault(); });
       } else if (TARGETS[date]) {
         btn.disabled = false;
