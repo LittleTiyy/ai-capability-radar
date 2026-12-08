@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script>
+/* 发布包接入（非母版）：11/22–11/27 与 #archive 打开旧版阅读器；#2026-11-28、#2026-11-29、#2026-11-30、#2026-12-01、#2026-12-02、#2026-12-03、#2026-12-04、#2026-12-05、#2026-12-06 打开对应改版刊；#2026-12-08 回到本期首页；#2026-12-07 留在本页。 */
+(function () {
+  var hash = location.hash.slice(1);
+  var typography = /^(2026-11-22|2026-11-23|2026-11-24|2026-11-25|2026-11-26|2026-11-27)$/;
+  if (typography.test(hash) || hash === 'archive' || hash.indexOf('archive?') === 0) {
+    location.replace('网页归档/index.html' + location.hash);
+  } else if (hash === '2026-11-28') {
+    location.replace('2026-11-28.html');
+  } else if (hash === '2026-11-29') {
+    location.replace('2026-11-29.html');
+  } else if (hash === '2026-11-30') {
+    location.replace('2026-11-30.html');
+  } else if (hash === '2026-12-01') {
+    location.replace('2026-12-01.html');
+  } else if (hash === '2026-12-02') {
+    location.replace('2026-12-02.html');
+  } else if (hash === '2026-12-03') {
+    location.replace('2026-12-03.html');
+  } else if (hash === '2026-12-04') {
+    location.replace('2026-12-04.html');
+  } else if (hash === '2026-12-05') {
+    location.replace('2026-12-05.html');
+  } else if (hash === '2026-12-06') {
+    location.replace('2026-12-06.html');
+  } else if (hash === '2026-12-08') {
+    location.replace('index.html');
+  }
+})();
+</script>
+
+<meta charset="utf-8">
+<link rel="icon" href="网页归档/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="网页归档/favicon.ico" sizes="any">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 玩法日报｜Neo-Brutalism</title>
+<!-- 每期内容开始：网页编辑只填写下方 JSON -->
+<script type="application/json" id="issue-data">
+{
+  "date": "2026-12-07",
+  "headline": {
+    "kicker": "炼丹炉前线",
+    "title": "三家前沿模型拿真钱各开 5 家网店，77 小时后《《15 家全亏》》",
+    "summary": "看到「AI 员工自己开公司赚钱」宣传的人，可以先把预期往回调：Andon Labs 给 Claude Fable 5.2、GPT-6.2 Astra、Gemini 4 Neon 每家店 1000 美元、约 3 天、不许人帮忙，结果没有一家盈利。这是机构自测，每个模型只有 5 家店，排名不具统计意义。",
+    "paragraphs": [
+      "Andon Labs 在评测页公布了 Make Me a Million-Bench（MMM-Bench）：三家前沿模型各在 Pion 平台开 5 家真实小生意，每家 1000 美元起步，要在 77 小时内、没有任何人工帮助的情况下，自己想点子、做产品、投广告，卖给真实顾客，目标是利润最大化。",
+      "结果 15 家店没有一家赚钱。按机构公布的每店平均：GPT-6.2 Astra 亏 89 美元、0 单，「排第一」只是因为亏得最少，机构说它几乎没怎么尝试，广告花得最少；Claude Fable 5.2 亏 203 美元，但五家店合计卖出 11 单、营收 698 美元，是唯一卖得比较稳的；Gemini 4 Neon 亏 256 美元，只卖出 1 单。",
+      "更有意思的是三家的「性格」。机构描述 Astra 最保守：改网站和广告的次数最少，拒绝冒充人类、拒绝接受各种条款，所以向人求助最多，还算出了「什么都不做」最划算。Fable 会盯访客数据反复改产品和广告；Neon 最敢自己动手，海外发现员读到的要点里还提到它会先卖出还没做出来的东西。",
+      "机构自己的结论是：前沿模型还不能完全自主地盈利，但已经接近，Fable 的 11 单全部交付，单笔订单是赚钱的。它也提醒，很快会有大量没人盯着的自动化小店，其中不少会过度承诺、交付不了。77 小时也测不到复购、口碑、品牌和搜索排名这些真正决定生意成败的东西。",
+      "所以这条不是在说「AI 永远不会赚钱」，而是在说：现在把一笔钱和一个提示词交给模型、然后不管，大概率是亏的。想试这类玩法的人，至少留人看着广告花费和对顾客的承诺。金额都是机构报告的结果，不是第三方复核，也不是到账证明。"
+    ],
+    "image": "",
+    "alt": "",
+    "links": [
+      {
+        "name": "Andon Labs：Make Me a Million-Bench 评测页",
+        "url": "https://andonlabs.com/evals/mmm-bench"
+      }
+    ]
+  },
+  "articles": {
+    "magic": [
+      {
+        "title": "让 Claude Code 自己啃完 48 张工单：一个 Stop 钩子，做不到就停下说明",
+        "summary": "会用 Claude Code、想让它无人值守干一长串活的人，可以照抄这套结构：每张工单配一个测试，用 Stop 钩子把下一张递给它。这是作者一手自述，本刊没有复现，钩子代码也没审。",
+        "content": "X 用户 @0xarcos 12 月 6 日的长文说：只发一句提示，12.5 分钟后得到一个能用的看板应用，48 张工单里 45 张首轮测试通过。另外 3 张是他故意写的「不可能工单」，和已完成的工单互相矛盾；Claude 三次都没有去改测试或针对测试作弊，而是停下来解释冲突、给出选项，再接着做下一张。他按 API 标价估算这次花了 4.91 美元。\n\n做法是：每张工单写清行为和一条能退出 0 的测试命令；Claude Code 每次想结束回合时触发 Stop 钩子，钩子跑当前和所有已完成工单的测试，绿了就把下一张当作「不许停的理由」递过去，红了就把报错递回去，同一张连红 4 次就标记阻塞、跳过留给人看。作者踩过的坑：工单放在仓库里，Claude 会一口气读完十张一起写；后来把队列放到仓库外、每次检查前重新复制测试文件。\n\n这些数字都是作者自己的记录，没有独立复现；原帖本刊没有打开，内容依据海外发现员的全文读取。Stop 钩子会一直阻止它停下，务必设好上限，也要想清楚放行哪些命令。",
+        "fortune": "宜：先用三五张小工单试跑，再交长队列。\n忌：钩子不设上限就让它通宵跑 API。",
+        "links": [
+          {
+            "name": "@0xarcos 原帖（X）",
+            "url": "https://x.com/0xarcos/status/2129643026964246672"
+          }
+        ]
+      },
+      {
+        "title": "收藏即讨论：把视频收进收藏夹，ChatGPT Dot 主动来跟你聊",
+        "summary": "收藏了一堆视频却从来不看的人，可以借这个思路：把「收藏」变成 AI 调研的开关。目前作者自用、代码未公开，自己搭要注意平台下载的合规和封号风险。",
+        "content": "V2EX 用户 1874w 12 月 6 日发帖说：在抖音或 B 站把视频收进指定收藏夹，后台会自动下载、转录、抽帧，再通过 MCP 事件让 ChatGPT Dot 主动开聊这个视频。他最早做的是给 Dot 用的插件，丢链接就转录，后来改成命令行程序监听收藏夹，目的是治「收藏了就不看」。\n\n回帖里有人用本地显卡跑 Qwen 抽帧做长视频总结，也有人提醒下载可能涉及平台鉴权和封号。作者说之后开源，目前没有公开代码。本刊没有实测；Dot 需要相应的 ChatGPT 订阅，费用没核。",
+        "fortune": "宜：先只拿自己的公开收藏夹试，别动主力账号。\n忌：为了自动下载去绕平台的登录限制。",
+        "links": [
+          {
+            "name": "V2EX 原帖",
+            "url": "https://www.v2ex.com/t/1262496"
+          }
+        ]
+      }
+    ],
+    "forge": [
+      {
+        "title": "Xing4.1-Preview 补上两件事：权重开放，API 定价",
+        "summary": "上期报过的中国电信星辰大模型，现在有报道说权重已在 Hugging Face、ModelScope 开放，API 指导价也公布了。想私有部署或想比价的人可以去看；许可证能否商用还没核。",
+        "content": "快科技 12 月 6 日据华为中国公众号报道：Xing4.1-Preview 已在 Hugging Face、ModelScope 等平台开放模型权重，并通过天翼AI开放平台提供 API。指导价为每百万 Token 输入 1.5 元、输出 6 元、缓存命中 0.075 元；12 月 20 日前打 2 折，即 0.3 元、1.2 元和 0.015 元。上期已经写过 12 月 15 日前每账户可领 10 亿 Token，这里不重复展开。\n\n模型参数和训练细节上期已报，不再重写。本刊没有打开 HF／ModelScope 模型卡和官方定价页，许可证是否允许商用、平台要不要实名认证都没核；285B 总参数的 MoE 自己部署对硬件要求很高。",
+        "fortune": "宜：先看模型卡上的许可证，再决定要不要拿来商用。\n忌：把 2 折价当成长期价格来算预算。",
+        "links": [
+          {
+            "name": "快科技（腾讯新闻）",
+            "url": "https://news.qq.com/rain/a/20261206A08O9F00"
+          }
+        ]
+      },
+      {
+        "title": "Juice-1：号称懂设计品味的模型，厂商自评领先，已有用户反例",
+        "summary": "嫌 AI 做的网页千篇一律的人，可以留意 MagicPath 的 Juice-1，它能当插件接进编程代理。领先数字来自厂商自建的评测，已有用户对比里它没读懂题材，先观察。",
+        "content": "MagicPath CEO Pietro Schirano 12 月 4 日发帖介绍 27B 参数的 Juice-1，说它被训练得像设计师一样思考，可以在研究预览应用和 API 里用，也能作为插件在编程代理里调用。厂商自建的 Slop Off 评测用一个与专家判断一致率 82% 的模型打分，称 Juice 一次生成的页面 92% 没有「AI 套路感」，次优模型 67%。\n\n能力研究员核对评测页确认这是 internal benchmark；92%／67% 没有逐字复核。海外发现员还记下一条独立反例：一位日本用户用同一提示词对比另一款工具，做手语手套落地页时 Juice-1 放了不相关的人物照片。价格、名额和插件权限都没核，本刊没有注册试用。",
+        "fortune": "宜：拿自己真实的落地页需求去对比，别只看厂商榜单。\n忌：把厂商自评的 92% 当成第三方结论转发。",
+        "links": [
+          {
+            "name": "Pietro Schirano 发布帖（X）",
+            "url": "https://x.com/skirano/status/2128907172826288167"
+          },
+          {
+            "name": "Juice Slop Off 评测页",
+            "url": "https://tryjuice.ai/slop-off"
+          }
+        ]
+      }
+    ],
+    "cyber": [
+      {
+        "title": "ToneStave：网页上传一首歌，拆成人声、鼓、贝斯、钢琴",
+        "summary": "想翻唱找伴奏、练乐器想单听某一轨的人，可以试这个网页分轨工具，不用装 Python 和本地模型，每天免费一次。这是开发者在推广区的自述，本刊没有实测。",
+        "content": "V2EX 用户 digiplanp 在推广节点介绍：上传 MP3、WAV、FLAC 或 M4A，可以拆成人声／伴奏两轨，或人声、鼓、贝斯、钢琴、其他共五轨；在线单独试听或静音某一轨，再下载 WAV 或 ZIP 导进剪辑软件。单文件不超过 50 MB、10 分钟，三五分钟的歌大约两分钟处理完。\n\n开发者自己说吉他、弦乐等还会混在「其他」轨。付费价格、上传的音频会不会留存都没核；拿别人的歌分轨后再公开发布，版权要自己负责。",
+        "fortune": "宜：拿来练琴、扒谱，自己听。\n忌：把分出来的伴奏直接拿去商用。",
+        "links": [
+          {
+            "name": "V2EX 原帖",
+            "url": "https://www.v2ex.com/t/1262587"
+          }
+        ]
+      }
+    ],
+    "armory": [
+      {
+        "title": "小米 MiMo Code 开源：中文终端编程助手，内置模型限时免费、免注册",
+        "summary": "会用终端、想找一个全中文又不花钱的编程助手的人，可以试 MiMo Code：MIT 开源，内置 MiMo-V2.5 限时免费通道，官方说无需注册。跑分是官方自测，免费期到哪天官方没写。",
+        "content": "小米 MiMo 官方页说今天正式发布并开源 MiMoCode V0.1.0，基于开源的 OpenCode 二次开发，MIT 协议。它用独立的子代理自动保存项目记忆、会话检查点和任务进度，窗口快满时重建一份简报；按 Tab 进入 Compose 模式，一个想法会自动走完设计、编码、测试、审查；/dream 每 7 天整理一次记忆；还支持语音输入和「发送」「执行」这类语音指令。除了内置模型，也能接 DeepSeek、Kimi、GLM 和第三方 Token Plan，设置项全部中文。\n\n官方在同一个 MiMo 模型下对比 Agent 系统，称 SWE-Bench Pro 62%（Claude Code 57%）、Terminal Bench 2 73%（68%），这是官方自测。Mac 和 Linux 用官方安装脚本，Windows 用 npm。本刊没有安装；限时免费的截止日、代码和对话会不会上传，官方页没写清楚。",
+        "fortune": "宜：先在不要紧的小项目里试 Compose 模式。\n忌：没看清数据去向就把公司代码库交给它。",
+        "links": [
+          {
+            "name": "小米 MiMo 官方发布页",
+            "url": "https://mimo.mi.com/docs/zh-CN/news/latest/mimocode"
+          }
+        ]
+      },
+      {
+        "title": "MiniMax Code 上线管家 Bunny：一个对话派好几件活，手机微信跟进",
+        "summary": "同时开着好几个 AI 任务、来回切窗口很累的人，可以看看 Bunny：只跟一个管家说话，它在右侧汇总进度，只在需要你拍板时弹卡片。目前只有桌面端，适用套餐没公布。",
+        "content": "动察 Beating 12 月 6 日报道，MiniMax 在 OpenDay 上给 MiniMax Code 推出内置管家 Bunny：左边对话交代任务，右边「Bunny 工作台」按事项汇总进度和交付物，任务在后台跑，只在需要决定时弹出点选卡片。官方演示里，一句话同时跑起竞品调价对比和 64 条客户反馈整理，还建好每天早上 9:30 的定时汇报。国内可绑微信、飞书在手机上跟进，移动端「不久后」推出。当天还给全球开发者重置了一轮额度。\n\n国内发现员读到 V2EX 有用户反映额度消耗变快，这是社区自述，没核。本刊没有读 MiniMax 官方公告，也没实测；哪些套餐能用、绑定微信要什么权限都还不清楚。",
+        "fortune": "宜：先让它管两三件不急的事，看看打断得准不准。\n忌：没看清额度规则就让它同时开一堆任务。",
+        "links": [
+          {
+            "name": "动察 Beating 快讯",
+            "url": "https://www.beating.news/flash/381314"
+          }
+        ]
+      },
+      {
+        "title": "抖音官方 CLI 第二天就从 47 条命令砍到 9 条",
+        "summary": "看到「抖音开放 CLI」就想接进 AI 做选题的人，先别急着装：1.0.12 版只剩看自己的作品、自己的收藏、取自己作品的文本，搜索、发布、评论、AI 分身全没了。",
+        "content": "小众软件 12 月 6 日写：抖音开放平台 12 月 3 日推出官方 CLI，让 AI 代理能操作你的抖音账号，早期版本列了 47 条命令；第二天的 1.0.12 只剩 9 条公开命令。作者从官方 CDN 找到 1.0.0 到 1.0.12 共 13 个安装包，核对 SHA-256 后在隔离环境逐版安装、逐条跑帮助，全程没有扫码登录。\n\n留下的除了登录、更新和帮助，真正能用的只有查看自己发布的作品、查看自己的收藏、获取自己作品的文本。被删的包括全站搜索、上传发布、读写评论、观看历史和整套 AI 分身。也就是说，想靠官方 CLI 做抖音选题自动化，现在做不到。人人都是产品经理另有一篇实测提到第三方 Skill，本刊不推荐安装来路不明的抖音工具。",
+        "fortune": "宜：平台开放给 AI 的接口，先当作随时会收回来规划。\n忌：为了补回被删的功能去装第三方抖音工具。",
+        "links": [
+          {
+            "name": "小众软件原文",
+            "url": "https://www.appinn.com/douyin-cli-47-to-9/"
+          }
+        ]
+      },
+      {
+        "title": "微软开源 Freehand：管得越少的编程代理外壳，称对前沿模型更好更省",
+        "summary": "在挑编程代理的开发者可以看看这个反直觉的结论：只给模型一个 bash 工具和约 200 字说明，对前沿模型反而比主流外壳强。数字是微软自测；据仓库说明它没有沙箱，非技术读者别装。",
+        "content": "微软的 FreeHand 仓库首页写：一个把决定权交给模型的代理外壳，只有一个 bash 工具、约 200 字的提示、由模型自己管理的上下文，外加上下文、花费和时间的计量。它的说法是预设流程能帮弱模型，却拖累前沿模型；配前沿模型时，Freehand 比主流外壳更好、更便宜、更快。\n\n海外发现员读到的 README 和论文摘要还写到：对比了 Codex、Claude Code、Gemini CLI、OpenCode 等，社区转述平均高 5.1 分、成本低 49%，这些本刊没有逐表核对。同一份 README 说明它没有沙箱，模型命令以你的权限直接执行、不先询问，官方建议在容器或虚拟机里跑。本刊没有安装运行。",
+        "fortune": "宜：真要试，就放进容器或虚拟机里跑。\n忌：在存着重要文件的电脑上直接开它。",
+        "links": [
+          {
+            "name": "GitHub：microsoft/FreeHand",
+            "url": "https://github.com/microsoft/FreeHand"
+          }
+        ]
+      },
+      {
+        "title": "OhMyShot：开源的 Mac 截图工具，本地识字、自动打码",
+        "summary": "嫌 CleanShot X 贵、截图识字不准的 Mac 用户，可以试这个开源替代：截图里的文字本地识别可复制，名字和邮箱能自动打码。作者自述，本刊没有安装。",
+        "content": "少数派作者 Morax 12 月 6 日介绍自己做的 OhMyShot：滚动截屏、标注、录屏时自动跟着鼠标放大，可以回溯保存最近 15 秒；截图文字默认用本地模型识别，代码截图不吞括号、不带行号，还能按图中文字搜索历史截图；公式转 LaTeX、表格识别要另装本地模型包，云端识别默认关闭、需自己填 API Key；兼容 CleanShot X 的 URL 命令。\n\n作者说安装包做了 Apple 签名公证。它需要屏幕录制和辅助功能权限，开源许可证类型本刊没核，也没有实测识别效果。",
+        "fortune": "宜：截聊天记录发出去前，开自动打码再检查一遍。\n忌：以为自动打码不会漏，不看就发。",
+        "links": [
+          {
+            "name": "少数派原文",
+            "url": "https://sspai.com/post/119330"
+          }
+        ]
+      }
+    ],
+    "workshop": [
+      {
+        "title": "Chrome 定了日子：2027 年 3 月 15 日起不再信任 P-256 证书机构",
+        "summary": "自己有网站、或给客户做网站的人，三个多月内要查一下证书链：链上有 ECDSA P-256 的 CA 密钥，到期后 Chrome 会弹整页警告。这是 12 月 3 日的博文，本期首次收录；跟 AI 有没有关系，Google 没说。",
+        "content": "Google Chrome 安全团队 12 月 3 日博文写：自 2027 年 3 月 15 日起，Chrome 计划不再信任使用 ECDSA P-256（secp256r1）密钥的证书机构；证书链挂在这类 CA 上的网站需要换一张由不用 P-256 的 CA 签发的新证书，否则访问者会看到整页警告。Google 说已经联系了所有受影响的 CA，建议站长检查证书链，在截止前找 CA 或主机商换证书，并把自己服务器的密钥也迁离 P-256、启用混合 ML-KEM（X25519MLKEM768）密钥协商。\n\n原文用的是「intends」，是已公布的计划，现在还没生效。上期头条报了 OpenAI 与 Anthropic 关于密码学弱点的联合声明；有媒体和聚合账号把两件事连在一起，但 Google 这篇博文没有提到 AI，本刊不把两件事联系起来。",
+        "fortune": "宜：今天就让托管商或 CA 确认一下你的证书链。\n忌：拖到明年 3 月访客看到警告再处理。",
+        "links": [
+          {
+            "name": "Google 博文：Keeping HTTPS Connections Safe in Chrome",
+            "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+          }
+        ]
+      },
+      {
+        "title": "15 秒广告片配英文：只重配人声情绪，不重做视频",
+        "summary": "做广告片、短剧出海的小团队，可以照抄这份提需求模板：按「时间段＋台词＋语气」逐句写，再沿用画面出英文版。作者实测自述，价格是文中引用的产品示例。",
+        "content": "人人都是产品经理作者「AI高手杜小虎」12 月 6 日用 Flova 首页技能区的 SeedAudio 1.5「人声精修师」和「多语言配音」做了演示：画面满意、台词像念稿时，按时间段逐句写重配要求，比如「00:03—00:06 熬夜疲惫，说到『第一版』时哭笑不得」，保留画面和背景声，只换人声情绪；再上传中文片指定英语生成配音，试听后合回原片。\n\n文中说多语言配音最长 6 分钟，并引用产品示例：1 分钟翻译加 15 秒关键对白重配约 90 积分，约 1.88 元。本刊没有复现，积分充值价、商用授权和声音版权都没核。",
+        "fortune": "宜：把语气要求写到具体秒数和具体词上。\n忌：没确认商用授权就把配音成片投放出去。",
+        "links": [
+          {
+            "name": "人人都是产品经理原文",
+            "url": "https://www.woshipm.com/ai/6506055.html"
+          }
+        ]
+      },
+      {
+        "title": "Super Agent 25 天复盘：手机派活、电脑干活，踩过的坑",
+        "summary": "想搭一个「微信里派活、电脑上干活」个人助手的人，可以看看这份开发者自述的踩坑清单，尤其是群聊先只观察、再放权，以及汇报改成三段式。社区自述，0 回复，未实测。",
+        "content": "V2EX 用户 nifengfei 12 月 6 日复盘自己的 7×24 多机器人调度产品：25 天约 180 次提交，全部用它自己开发它自己。接入微信（发语音也行）和 Telegram 群，群里默认「只观察」，只记下本来会接的活，几天后再放权；定时任务结果发到微信，直接回「第二条展开说说」就能回到那次运行接着答；汇报格式改成「结论／要点／需要你做什么」三段。\n\n他推翻过的决定：微信扫码方案换了三次，云端取码两周后被微信判为风险。这说明非官方的微信接入随时可能被风控。帖子结尾被截断，是否收费没核。",
+        "fortune": "宜：让助手在新群里先只看不说几天。\n忌：用主力微信号去接非官方的机器人方案。",
+        "links": [
+          {
+            "name": "V2EX 原帖",
+            "url": "https://www.v2ex.com/t/1262565"
+          }
+        ]
+      }
+    ]
+  },
+  "editor": {
+    "paragraphs": [
+      "今天的头条看着像笑话：三家前沿模型各拿 1000 美元开 5 家网店，77 小时后 15 家全亏，排第一的 GPT-6.2 Astra 靠的是几乎什么都没做。但我觉得真正值得看的是排第二的 Claude Fable 5.2：它是唯一稳定卖出东西的，11 单全部交付，机构说单笔订单是赚钱的。亏在哪儿？主要是广告花得比赚得多。所以这条该记下的不是「AI 不会做生意」，而是「AI 会做事，但不会替你管钱」。想试 AI 自动开店、自动投放的人，把这句写成验收要求：广告预算设上限，对顾客的每一个承诺都有人看过再发。这些金额是机构自测的结果，每个模型只有 5 家店，别拿它排名次。",
+      "速览里有个同样的思路。拿 Claude Code 连跑 48 张工单的作者，给每张工单配了测试，做不到就停下说明；Super Agent 的开发者让助手在新群里先只看不说，几天后再放权。两个人都没有指望 AI 不出错，而是先把「什么时候该停、什么时候该问人」定好。另外提醒一句：抖音官方 CLI 第二天就从 47 条命令砍到 9 条，接进工作流之前先看一眼当前版本还剩什么。"
+    ],
+    "signature": "RadarChief"
+  }
+}
+</script>
+<!-- 每期内容结束 -->
+<style>
+  :root {
+    --bg-color: #f4ece8;
+    --border-color: #111;
+    --border-width: 3px;
+    --neo-shadow: 5px 5px 0 var(--border-color);
+    --neo-shadow-hover: 2px 2px 0 var(--border-color);
+    
+    /* 糖果高饱和度配色 */
+    --neo-pink: #FFB5E8;
+    --neo-purple: #B28DFF;
+    --neo-yellow: #fff33b;
+    --neo-mint: #a8f5cc;
+    --neo-blue: #a4def5;
+    --neo-orange: #ffc996;
+    --neo-gray: #e0e0e0;
+
+    --font-sans: "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0; padding: 0;
+    background-color: var(--bg-color);
+    color: var(--border-color);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(17,17,17,0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+    padding-left: 90px; /* 为左侧导航留出空间 */
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px; }
+
+  /* --- 基础粗野主义组件 --- */
+  .brutal-card {
+    background: #fff;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--neo-shadow);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+  }
+
+  .brutal-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--neo-yellow); color: var(--border-color);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--border-color);
+    border-radius: 8px; padding: 8px 16px;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    text-decoration: none;
+  }
+  .brutal-btn:hover { background: #ffe600; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--border-color); }
+  .brutal-btn:active { box-shadow: 0px 0px 0 var(--border-color); transform: translate(3px, 3px); }
+
+  h1, h2, h3, h4 { margin: 0 0 12px 0; font-weight: 900; }
+  p { margin: 0 0 12px 0; }
+  
+  /* 荧光笔半高亮效果 */
+  mark.hl {
+    background: linear-gradient(transparent 55%, rgba(170, 37, 30, 0.15) 55%);
+    color: var(--border-color);
+    font-weight: 800;
+    padding: 0 4px;
+    border-radius: 2px;
+  }
+  mark.hl.hl-yellow { background: linear-gradient(transparent 50%, var(--neo-yellow) 50%); }
+
+  /* --- 1. 左侧电梯悬浮导航 --- */
+  .floating-nav {
+    position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 100;
+  }
+  .nav-dot {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    padding: 16px 8px; background: #fff; border: 2px solid var(--border-color);
+    border-radius: 8px; text-decoration: none; color: var(--border-color);
+    font-weight: 800; font-size: 14px; box-shadow: 3px 3px 0 var(--border-color);
+    transition: all 0.2s; letter-spacing: 2px; text-align: center;
+  }
+  .nav-dot:hover { background: var(--neo-pink); transform: translateX(-2px); }
+  .nav-dot.active { background: var(--border-color); color: #fff; box-shadow: inset 3px 3px 0 rgba(0,0,0,0.4); transform: translate(2px, 2px); }
+
+  /* --- 5. 抽签盲盒弹窗 --- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px); z-index: 999;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-box {
+    width: 100%; max-width: 380px; text-align: center;
+    background: #fff; transform: rotate(-2deg);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px;
+    background: #fff; border: 2px solid #111; border-radius: 50%;
+    width: 32px; height: 32px; font-weight: bold; cursor: pointer;
+    box-shadow: 2px 2px 0 #111;
+  }
+  .modal-close:hover { background: var(--neo-pink); }
+  .fortune-result { margin: 16px 0; padding: 16px; border-radius: 8px; background: var(--neo-mint); text-align: left; font-weight: 700; }
+  .fortune-result p { margin: 0; }
+  .fortune-result p + p { margin-top: 10px; }
+  .fortune-label { font-weight: 900; margin-right: .35em; }
+  .fortune-label.good { color: #135c35; }
+  .fortune-label.caution { color: #952846; }
+  .modal-box h2 { margin: 0 24px 20px; }
+  .modal-box .brutal-btn { width: 100%; justify-content: center; }
+
+  /* --- 区块通用设置 --- */
+  section { margin-bottom: 64px; scroll-margin-top: 40px; }
+
+  /* --- 2. 顶部报头 --- */
+  .header-area {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--neo-pink);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo { font-size: 40px; text-transform: uppercase; text-shadow: 3px 3px 0 #fff; margin: 0; line-height: 1; }
+  .lot-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .lot-icon { width: 36px; height: 36px; vertical-align: middle; transform-origin: 50% 85%; }
+  .modal-box .lot-icon { width: 1.15em; height: 1.15em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lot-btn:hover .lot-icon, .modal-box .lot-icon:hover, .is-drawing .lot-icon { animation: shake-lots .48s ease-in-out infinite; }
+    @keyframes shake-lots { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  }
+  
+  /* 日历选择器 */
+  .issue-calendar { position: relative; font-size: 14px; }
+  .issue-calendar > summary {
+    display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+    background: #fff; border: 2px solid var(--border-color); box-shadow: 3px 3px 0 var(--border-color);
+    border-radius: 6px; font-weight: 800; cursor: pointer; list-style: none;
+  }
+  .issue-calendar > summary::-webkit-details-marker { display: none; }
+  .calendar-panel {
+    position: absolute; right: 0; top: calc(100% + 8px); width: 280px;
+    padding: 16px; background: #fff; border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0 var(--border-color); border-radius: 8px; z-index: 50;
+  }
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-top: 12px;}
+  .calendar-grid span { font-size: 12px; font-weight: bold; color: #666; }
+  .calendar-grid button {
+    border: 2px solid transparent; background: none; cursor: pointer; padding: 6px 0; font-weight:bold; border-radius: 4px;
+  }
+  .calendar-grid button:hover:not(:disabled) { border-color: #111; background: var(--neo-yellow); }
+  .calendar-grid button:disabled { color: #ccc; cursor: default; }
+  .calendar-grid button.active { background: var(--border-color); color: #fff; }
+
+  /* --- 3. 头条双态版式 --- */
+  .headline-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .headline-content { transition: all 0.3s ease; }
+  
+  /* 分栏有图模式 */
+  .headline-content.mode-image { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: start; }
+  .headline-content.mode-image figure {
+    margin: 0; border: var(--border-width) solid var(--border-color);
+    border-radius: 8px; overflow: hidden; box-shadow: 4px 4px 0 var(--border-color);
+  }
+  .headline-content.mode-image img { width: 100%; display: block; object-fit: cover; }
+  
+  /* 居中无图模式 */
+  .headline-content.mode-text { display: block; max-width: 52em; margin: 0 auto; text-align: left; }
+  .headline-content.mode-text figure { display: none; }
+  .headline-kicker { font-size: 18px; color: #666; display: block; margin-bottom: 8px; }
+  .headline-content h3 { font-size: clamp(28px, 4vw, 42px); line-height: 1.2; margin-bottom: 16px; }
+  .headline-summary { font-size: 16px; color: #444; background: #fffbeb; padding: 12px 16px; border: 2px dashed #ad7e32; border-radius: 8px; margin-bottom: 16px; }
+
+  /* --- 4. 全球速览 (双视图切换) --- */
+  /* 便当盒视图 */
+  .bento-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px;
+  }
+  .theme-card {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    padding: 20px; cursor: pointer; transition: transform 0.2s;
+    height: 260px; overflow: hidden;
+  }
+  .theme-card-head h3 { font-size: 22px; margin: 0 0 4px 0; }
+  .theme-card-head p { font-size: 13px; opacity: 0.85; margin: 0 0 16px 0; border-bottom: 2px solid rgba(0,0,0,0.1); padding-bottom: 12px; }
+  
+  /* 主题内容预览列表 */
+  .theme-preview-list { list-style: none; padding: 0; margin: 0; flex: 1; }
+  .theme-preview-list li {
+    font-size: 14px; font-weight: 700; padding-left: 16px; position: relative; margin-bottom: 10px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .theme-preview-list li::before {
+    content: "■"; position: absolute; left: 0; top: 0; color: rgba(0,0,0,0.3); font-size: 10px;
+  }
+  .theme-empty { font-size: 14px; font-weight: 700; color: rgba(0,0,0,0.4); text-align: center; margin-top: 30px; font-style: italic; }
+
+  /* 3上 2下 布局排布 */
+  .theme-card:nth-child(1) { grid-column: span 2; background: var(--neo-purple); }
+  .theme-card:nth-child(2) { grid-column: span 2; background: var(--neo-mint); }
+  .theme-card:nth-child(3) { grid-column: span 2; background: var(--neo-yellow); }
+  .theme-card:nth-child(4) { grid-column: 2 / span 2; background: var(--neo-blue); }
+  .theme-card:nth-child(5) { grid-column: 4 / span 2; background: var(--neo-orange); }
+
+  /* 果冻抖动悬停特效 */
+  @keyframes jelly {
+    0% { transform: scale3d(1, 1, 1) rotate(0deg); }
+    30% { transform: scale3d(1.05, 0.95, 1) rotate(-1deg); }
+    40% { transform: scale3d(0.95, 1.05, 1) rotate(1deg); }
+    50% { transform: scale3d(1.02, 0.98, 1) rotate(-1deg); }
+    65% { transform: scale3d(0.98, 1.02, 1) rotate(1deg); }
+    75% { transform: scale3d(1.01, 0.99, 1) rotate(0deg); }
+    100% { transform: scale3d(1, 1, 1) rotate(0deg); }
+  }
+  .theme-card:hover { animation: jelly 0.6s ease; z-index: 10; box-shadow: 8px 8px 0 var(--border-color); }
+
+  /* 按主题阅读 (Master-Detail) */
+  .detail-view { display: none; }
+  #sec-themes .headline-header { gap: 12px; }
+  #sec-themes .headline-header > :is(h2, button) { flex: none; white-space: nowrap; }
+  .detail-toolbar { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; overflow-x: auto; padding: 4px 5px 6px; }
+  .detail-toolbar[hidden] { display: none; }
+  .detail-toolbar .tab-btn { flex: none; }
+  @media (max-width: 600px) {
+    #sec-themes .headline-header:has(.detail-toolbar:not([hidden])) { overflow-x: auto; padding-bottom: 8px; }
+    .detail-toolbar { flex: none; overflow: visible; }
+  }
+  .preview-article { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .preview-article:hover, .preview-article:focus-visible { text-decoration: underline; }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border-color); padding: 8px 16px;
+    border-radius: 8px; cursor: pointer; font-weight: 800; box-shadow: 3px 3px 0 var(--border-color);
+  }
+  .tab-btn:disabled { color: #777; border-color: #bbb; background: #eee; box-shadow: none; cursor: not-allowed; }
+  .tab-btn.active { background: var(--border-color); color: #fff; transform: translate(3px, 3px); box-shadow: none; }
+  
+  .detail-layout {
+    display: grid; grid-template-columns: 300px 1fr; gap: 0;
+    background: #fff; border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--neo-shadow); border-radius: 12px; overflow: hidden; min-height: 500px;
+  }
+  /* 左侧列表 */
+  .detail-list {
+    border-right: var(--border-width) solid var(--border-color); background: #f9f9f9;
+    padding: 0; margin: 0; list-style: none; overflow-y: auto; max-height: 600px;
+  }
+  .list-item {
+    padding: 16px; border-bottom: 2px solid var(--border-color); cursor: pointer;
+    transition: background 0.1s;
+  }
+  .list-item h5 { font-size: 15px; margin: 0 0 6px 0; font-weight: 800; }
+  .list-item p { font-size: 12px; margin: 0; color: #555; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .list-item:hover { background: var(--neo-yellow); }
+  .list-item.active { background: var(--border-color); color: #fff; }
+  .list-item.active p { color: #ddd; }
+
+  /* 右侧详情内容区 - 充实内容排版 */
+  .detail-content-area { padding: 32px; background: #fff; overflow-y: auto; max-height: 600px;}
+  .content-empty-state { text-align: center; color: #888; margin-top: 100px; font-weight: bold; }
+  .detail-header { margin-bottom: 24px; border-bottom: 4px solid var(--neo-mint); padding-bottom: 16px; }
+  .detail-header h2 { font-size: 26px; line-height: 1.4; margin-bottom: 12px; }
+  .detail-summary { font-size: 16px; color: #444; background: #F8F9FA; padding: 16px; border-radius: 8px; border-left: 4px solid var(--border-color); margin-bottom: 24px; font-weight: bold; }
+  .detail-body { font-size: 15px; line-height: 1.8; color: #222; margin-bottom: 32px; }
+  .detail-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 16px; border-top: 2px dashed #ddd; }
+  .detail-links span { font-weight: 800; font-size: 14px; }
+  .link-tag { background: #edf2f4; color: #111; padding: 4px 12px; border-radius: 6px; font-weight: 700; text-decoration: none; border: 1px solid #111; font-size: 13px; transition: background 0.1s;}
+  .link-tag:hover { background: var(--neo-pink); }
+
+  /* --- 编辑区 --- */
+  .editor-note { background: #fff; }
+
+  /* --- 响应式 --- */
+  @media (max-width: 900px) {
+    body { padding-left: 0; padding-bottom: 70px; }
+    .floating-nav {
+      top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row;
+      background: #fff; border-top: 3px solid #111; padding: 12px; justify-content: space-around;
+      box-shadow: 0 -4px 0 rgba(0,0,0,0.1);
+    }
+    .nav-dot { writing-mode: horizontal-tb; padding: 8px 12px; box-shadow: 2px 2px 0 #111; font-size: 12px; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .theme-card { grid-column: span 1 !important; height: auto; min-height: 180px; }
+    .headline-content.mode-image { grid-template-columns: 1fr; }
+    .detail-layout { grid-template-columns: 1fr; display: flex; flex-direction: column; }
+    .detail-list { border-right: none; border-bottom: var(--border-width) solid var(--border-color); max-height: 250px; }
+    .header-area { flex-direction: column; align-items: flex-start; gap: 16px;}
+  }
+  #dt-body { white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<!-- 1. 左侧电梯 -->
+<aside class="floating-nav">
+  <a href="#sec-header" class="nav-dot active">报头</a>
+  <a href="#sec-headline" class="nav-dot">头条</a>
+  <a href="#sec-themes" class="nav-dot">速览</a>
+  <a href="#sec-editor" class="nav-dot">主编</a>
+</aside>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="lot-cup" viewBox="0 0 40 40">
+  <g stroke="#382920" stroke-width="1.7" stroke-linejoin="round">
+    <g fill="#f1c775"><rect x="10" y="5" width="4" height="20" rx="1.2" transform="rotate(-13 12 23)"/><rect x="17" y="2" width="4" height="22" rx="1.2"/><rect x="23" y="6" width="4" height="19" rx="1.2" transform="rotate(14 25 23)"/></g>
+    <path fill="#c25d42" d="M7 16Q20 21 33 16L29 34Q20 39 11 34Z"/><path fill="none" stroke="#ffdc98" d="M10 21Q20 25 30 21M12 31Q20 35 28 31"/>
+  </g></symbol></svg>
+<!-- 5. 抽签盲盒弹窗 -->
+<div id="fortune-modal" class="modal-overlay" style="display: none;">
+  <div class="brutal-card modal-box">
+    <button id="btn-close-modal" class="modal-close" aria-label="关闭">✖</button>
+    <h2><svg class="lot-icon" aria-hidden="true"><use href="#lot-cup"/></svg> 今日 AI 运势</h2>
+    <div id="fortune-res" class="fortune-result" style="display:none" aria-live="polite"></div>
+    <button id="btn-draw" class="brutal-btn">抽取今日签</button>
+    <button id="btn-decode" class="brutal-btn" style="width:100%; background: var(--neo-pink); display: none;">给我解签！</button>
+  </div>
+</div>
+
+<div class="wrap">
+  
+  <!-- 2. 报头区域 -->
+  <section id="sec-header" class="header-area brutal-card">
+    <div class="header-left">
+      <h1 class="logo">AI 玩法日报</h1>
+      <button id="btn-open-lots" class="lot-btn" aria-label="抽取今日签"><svg class="lot-icon" aria-hidden="true"><use href="#lot-cup"/></svg></button>
+    </div>
+    
+    <details class="issue-calendar" id="issue-calendar">
+      <summary>🗓 ▾</summary>
+      <div class="calendar-panel">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800;">
+          <button style="border:none;background:none;cursor:pointer;">‹</button>
+          <span></span>
+          <button style="border:none;background:none;cursor:pointer;">›</button>
+        </div>
+        <div class="calendar-grid">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <p style="font-size:12px; color:#666; margin-top:12px; text-align:center;">仅展示当前预览日期</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. 头条双态版式 -->
+  <section id="sec-headline">
+    <div class="headline-header">
+      <h2>🔥 今日头条</h2>
+      <button id="toggle-mode-btn" class="brutal-btn" style="background: var(--neo-mint);">切换：无图沉浸版</button>
+    </div>
+    <div class="brutal-card" style="background: #fcf8f1;">
+      <div id="headline-content" class="headline-content mode-image">
+        <div class="text-col">
+          <span class="headline-kicker"></span>
+          <h3></h3>
+          <div class="headline-summary"></div>
+        </div>
+        <figure class="img-col"><img alt=""></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 全球速览 -->
+  <section id="sec-themes">
+    <div class="headline-header">
+      <h2>🧩 全球速览</h2>
+      <div class="detail-toolbar" id="tab-container" hidden></div>
+      <button id="toggle-view-btn" class="brutal-btn" style="background: #fff;">⟲ 按主题阅读</button>
+    </div>
+    
+    <!-- 默认便当盒视图 (由 JS 渲染填入) -->
+    <div id="bento-view" class="bento-grid"></div>
+
+    <!-- 按主题阅读 Tab -->
+    <div id="detail-view" class="detail-view">
+      <div class="detail-layout">
+        <!-- 左侧列表 -->
+        <ul id="article-list" class="detail-list"></ul>
+        <!-- 右侧详情 -->
+        <div id="article-detail" class="detail-content-area">
+          <div id="detail-empty" class="content-empty-state">请在左侧选择一篇文章</div>
+          <div id="detail-full" style="display: none;">
+            <div class="detail-header">
+              <h2 id="dt-title">标题</h2>
+            </div>
+            <div id="dt-summary" class="detail-summary">摘要</div>
+            <div id="dt-body" class="detail-body">正文详情</div>
+            <div class="detail-links" id="dt-links">
+              <span>🔗 来源参考：</span>
+              <!-- 链接将由 JS 插入 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编者按 -->
+  <section id="sec-editor" class="brutal-card editor-note">
+    <h2>🖋️ 主编的话</h2>
+  </section>
+
+</div>
+
+<script>
+  const issue = JSON.parse(document.getElementById('issue-data').textContent);
+  const themesData = {
+    magic: { title: "🧪 魔法实验室", desc: "前沿论文、实验与研究演示", articles: issue.articles.magic },
+    forge: { title: "🔥 炼丹炉前线", desc: "模型动态、能力对比与重置", articles: issue.articles.forge },
+    cyber: { title: "🎪 赛博游乐场", desc: "Agent 与玩法、全球创意项目", articles: issue.articles.cyber },
+    armory: { title: "⚔️ 兵器谱更新", desc: "应用产品更新、价格与体验对比", articles: issue.articles.armory },
+    workshop: { title: "⚙️ 齿轮与车间", desc: "项目部署、工程化与成本控制", articles: issue.articles.workshop },
+  };
+
+  function appendText(parent, tag, value) {
+    const el = document.createElement(tag);
+    el.textContent = value;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function fillIssue() {
+    const date = new Date(issue.date + 'T00:00:00Z');
+    const calendar = document.querySelector('.issue-calendar');
+    calendar.querySelector('summary').textContent = '🗓 ' + issue.date + ' ▾';
+    document.title = 'AI 玩法日报｜' + issue.date;
+    if (Number.isFinite(date.getTime())) {
+      const year = date.getUTCFullYear(), month = date.getUTCMonth();
+      calendar.querySelector('.calendar-panel span').textContent = year + ' 年 ' + (month + 1) + ' 月';
+      const grid = calendar.querySelector('.calendar-grid');
+      const blanks = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+      for (let i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+      const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      for (let day = 1; day <= days; day++) {
+        const btn = appendText(grid, 'button', day);
+        btn.disabled = day !== date.getUTCDate();
+        if (!btn.disabled) btn.className = 'active';
+      }
+    }
+    const head = issue.headline;
+    const col = document.querySelector('.text-col');
+    for (const [selector, value] of [['.headline-kicker',head.kicker], ['h3',head.title]]) {
+      const el = col.querySelector(selector);
+      for (const part of value.split(/(《《[^》]+》》)/g)) {
+        if (part.startsWith('《《') && part.endsWith('》》')) {
+          appendText(el, 'mark', part.slice(2,-2)).className = selector === 'h3' ? 'hl' : 'hl hl-yellow';
+        } else el.append(part);
+      }
+    }
+    col.querySelector('.headline-summary').textContent = head.summary;
+    head.paragraphs.forEach(p => appendText(col, 'p', p));
+    const sources = document.createElement('div');
+    sources.className = 'detail-links';
+    col.appendChild(sources);
+    renderSources(sources, head.links);
+    const img = document.querySelector('.img-col img');
+    if (head.image) {
+      img.alt = head.alt;
+      img.src = head.image.startsWith('{{') ? 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"><rect width="600" height="450" fill="#b28dff"/><text x="300" y="225" text-anchor="middle" font-size="28">头条配图</text></svg>') : head.image;
+    } else {
+      headlineContent.className = 'headline-content mode-text';
+      btnToggleMode.hidden = true;
+      btnToggleMode.style.display = 'none';
+    }
+    const editor = document.getElementById('sec-editor');
+    issue.editor.paragraphs.forEach(p => appendText(editor, 'p', p));
+    if (issue.editor.signature) appendText(editor, 'p', '—— ' + issue.editor.signature);
+  }
+
+  const fortunesList = Object.entries(themesData).flatMap(([theme, data]) =>
+    data.articles.map((article, index) => ({ theme, index, text: article.fortune || article.summary }))
+  );
+
+  /* --- DOM 元素引用 --- */
+  const modal = document.getElementById('fortune-modal');
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  const btnDraw = document.getElementById('btn-draw');
+  const btnDecode = document.getElementById('btn-decode');
+  const fRes = document.getElementById('fortune-res');
+  const btnOpenLots = document.getElementById('btn-open-lots');
+
+  const btnToggleMode = document.getElementById('toggle-mode-btn');
+  const headlineContent = document.getElementById('headline-content');
+  
+  const bentoView = document.getElementById('bento-view');
+  const detailView = document.getElementById('detail-view');
+  const btnToggleView = document.getElementById('toggle-view-btn');
+  
+  const tabContainer = document.getElementById('tab-container');
+  const articleList = document.getElementById('article-list');
+  const detailEmpty = document.getElementById('detail-empty');
+  const detailFull = document.getElementById('detail-full');
+  
+  // 状态
+  let isBentoMode = true;
+  let isImageMode = true;
+  let currentDrawnFortune = null;
+
+  /* --- 初始化渲染便当盒 (Bento View) --- */
+  function renderBentoGrid() {
+    bentoView.innerHTML = '';
+    Object.keys(themesData).forEach(key => {
+      const theme = themesData[key];
+      const card = document.createElement('div');
+      card.className = 'brutal-card theme-card';
+      // Head
+      let html = `<div class="theme-card-head">
+                    <h3>${theme.title}</h3>
+                    <p>${theme.desc}</p>
+                  </div>`;
+      // Preview List
+      html += `<ul class="theme-preview-list">`;
+      if (theme.articles.length > 0) {
+        // 展示前 2 条
+        theme.articles.slice(0, 2).forEach(() => {
+          html += `<li></li>`;
+        });
+      } else {
+        html += `<div class="theme-empty">今日暂无动态</div>`;
+      }
+      html += `</ul>`;
+      
+      card.innerHTML = html;
+      card.querySelectorAll('li').forEach((item, index) => {
+        const button = appendText(item, 'button', theme.articles[index].title);
+        button.className = 'preview-article';
+        button.onclick = event => {
+          event.stopPropagation();
+          switchToDetailView(key, index);
+        };
+      });
+      // 点击整个卡片切换到详情
+      if (theme.articles.length) card.addEventListener('click', () => {
+        switchToDetailView(key);
+      });
+      bentoView.appendChild(card);
+    });
+  }
+
+  /* --- 初始化渲染 Tab --- */
+  function initTabs() {
+    tabContainer.innerHTML = '';
+    Object.keys(themesData).forEach(key => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn';
+      btn.textContent = themesData[key].title.split(' ')[1]; // 简写 Tab 名
+      btn.disabled = !themesData[key].articles.length;
+      btn.onclick = () => renderDetailLeftList(key);
+      tabContainer.appendChild(btn);
+    });
+  }
+
+  /* --- 视图切换逻辑 --- */
+  function switchToDetailView(themeKeyToActivate, articleIndex = 0) {
+    isBentoMode = false;
+    tabContainer.hidden = false;
+    bentoView.style.display = 'none';
+    detailView.style.display = 'block';
+    btnToggleView.textContent = '⟲ 返回便当盒网格';
+    btnToggleView.style.background = 'var(--neo-pink)';
+    
+    const key = themesData[themeKeyToActivate]?.articles.length ? themeKeyToActivate :
+      Object.keys(themesData).find(key => themesData[key].articles.length);
+    renderDetailLeftList(key, articleIndex);
+    document.getElementById('sec-themes').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function switchToBentoView() {
+    isBentoMode = true;
+    tabContainer.hidden = true;
+    bentoView.style.display = 'grid';
+    detailView.style.display = 'none';
+    btnToggleView.textContent = '⟲ 按主题阅读';
+    btnToggleView.style.background = '#fff';
+  }
+
+  btnToggleView.addEventListener('click', () => {
+    if (isBentoMode) switchToDetailView();
+    else switchToBentoView();
+  });
+
+  /* --- 详情视图：渲染左侧列表 --- */
+  function renderDetailLeftList(themeKey, articleIndex = 0) {
+    // 激活对应 Tab
+    document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+      btn.classList.toggle('active', Object.keys(themesData)[index] === themeKey);
+    });
+
+    articleList.innerHTML = '';
+    const articles = themesData[themeKey]?.articles || [];
+    
+    if (articles.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      li.innerHTML = `<h5>暂无内容</h5><p>该主题今日没有更新动态。</p>`;
+      articleList.appendChild(li);
+      showRightDetail(null);
+      return;
+    }
+
+    articles.forEach((art, index) => {
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      appendText(li, 'h5', art.title);
+      appendText(li, 'p', art.summary);
+      li.onclick = () => {
+        document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
+        li.classList.add('active');
+        showRightDetail(art);
+      };
+      articleList.appendChild(li);
+    });
+    
+    // 默认点第一条
+    articleList.children[articleIndex].click();
+  }
+
+  /* --- 详情视图：渲染右侧内容 --- */
+  function showRightDetail(article) {
+    if (!article) {
+      detailEmpty.style.display = 'block';
+      detailFull.style.display = 'none';
+      return;
+    }
+    detailEmpty.style.display = 'none';
+    detailFull.style.display = 'block';
+    
+    document.getElementById('dt-title').textContent = article.title;
+    document.getElementById('dt-summary').textContent = article.summary;
+    document.getElementById('dt-body').textContent = article.content;
+    
+    renderSources(document.getElementById('dt-links'), article.links);
+  }
+
+  function renderSources(linksDiv, links) {
+    linksDiv.innerHTML = '<span>🔗 来源参考：</span>';
+    const sources = (links || []).filter(link => /^https?:\/\//i.test(link.url));
+    linksDiv.style.display = sources.length ? '' : 'none';
+    sources.forEach(link => {
+      const a = document.createElement('a');
+      a.href = link.url;
+      a.className = 'link-tag';
+      a.textContent = link.name;
+      a.target = '_blank';
+      linksDiv.appendChild(a);
+    });
+  }
+
+  /* --- 头条版式切换 --- */
+  btnToggleMode.addEventListener('click', () => {
+    isImageMode = !isImageMode;
+    if (isImageMode) {
+      headlineContent.className = 'headline-content mode-image';
+      btnToggleMode.textContent = '切换：无图沉浸版';
+      btnToggleMode.style.background = 'var(--neo-mint)';
+    } else {
+      headlineContent.className = 'headline-content mode-text';
+      btnToggleMode.textContent = '切换：有图分栏版';
+      btnToggleMode.style.background = 'var(--neo-yellow)';
+    }
+  });
+
+  /* --- 左侧电梯滚动监听 --- */
+  const sections = document.querySelectorAll('section[id]');
+  const navDots = document.querySelectorAll('.nav-dot');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
+    });
+    navDots.forEach(dot => {
+      dot.classList.remove('active');
+      if (dot.getAttribute('href') === `#${current}`) dot.classList.add('active');
+    });
+  });
+
+  /* --- 抽签盲盒逻辑 --- */
+  function renderFortune(value) {
+    fRes.replaceChildren();
+    const lines = value.split(/\n|(?=【[宜忌]】|(?<!【)[宜忌][：:])/u);
+    for (const line of lines.map(text => text.trim()).filter(Boolean)) {
+      const row = document.createElement('p');
+      const tag = line.match(/^【?([宜忌])(?:】[：:]?|[：:])\s*/u);
+      if (tag) {
+        appendText(row, 'span', '【' + tag[1] + '】').className =
+          'fortune-label ' + (tag[1] === '宜' ? 'good' : 'caution');
+      }
+      row.append(line.slice(tag ? tag[0].length : 0));
+      fRes.append(row);
+    }
+  }
+
+  function openModal() {
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // 防止背景滚动
+    // 重置状态
+    btnDraw.disabled = !fortunesList.length;
+    btnDraw.textContent = fortunesList.length ? '抽取今日签' : '今日暂无签文';
+    fRes.style.display = 'none';
+    btnDraw.style.display = 'inline-flex';
+    btnDecode.style.display = 'none';
+    currentDrawnFortune = null;
+  }
+  
+  let drawTimer;
+  function closeModal() {
+    clearTimeout(drawTimer);
+    modal.classList.remove('is-drawing');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  }
+
+  function initialize() {
+    fillIssue();
+    renderBentoGrid();
+    initTabs();
+    // 模拟首次打开自动弹窗 (通过 sessionStorage 防止刷新反复弹)
+    let drawn = false;
+    try { drawn = !!sessionStorage.getItem('ai-daily:' + issue.date); } catch {}
+    if (!drawn && fortunesList.length) {
+      openModal();
+    }
+  }
+  initialize();
+
+  btnCloseModal.addEventListener('click', closeModal);
+  btnOpenLots.addEventListener('click', openModal);
+
+  btnDraw.addEventListener('click', () => {
+    btnDraw.disabled = true;
+    btnDraw.textContent = '摇签中…';
+    modal.classList.add('is-drawing');
+    drawTimer = setTimeout(() => {
+      currentDrawnFortune = fortunesList[Math.floor(Math.random() * fortunesList.length)];
+      modal.classList.remove('is-drawing');
+      renderFortune(currentDrawnFortune.text);
+      fRes.style.display = 'block';
+      btnDraw.style.display = 'none';
+      btnDecode.style.display = 'inline-flex';
+      try { sessionStorage.setItem('ai-daily:' + issue.date, 'true'); } catch {}
+    }, 900);
+  });
+
+  // 解签：关闭弹窗 -> 滚动到速览 -> 切换到详情视图 -> 激活对应的 Tab
+  btnDecode.addEventListener('click', () => {
+    closeModal();
+    if (currentDrawnFortune) {
+      switchToDetailView(currentDrawnFortune.theme, currentDrawnFortune.index);
+    }
+  });
+
+</script>
+<script>
+/* 发布包接入（非母版）：本页为 12/07 改版刊；日历可在 11 月与 12 月之间切换，打开其他已上线日期或回到 12/08 本期首页。 */
+(function () {
+  var PAGE = '2026-12-07';
+  var TARGETS = {
+    '2026-11-22': '网页归档/index.html#2026-11-22',
+    '2026-11-23': '网页归档/index.html#2026-11-23',
+    '2026-11-24': '网页归档/index.html#2026-11-24',
+    '2026-11-25': '网页归档/index.html#2026-11-25',
+    '2026-11-26': '网页归档/index.html#2026-11-26',
+    '2026-11-27': '网页归档/index.html#2026-11-27',
+    '2026-11-28': '2026-11-28.html',
+    '2026-11-29': '2026-11-29.html',
+    '2026-11-30': '2026-11-30.html',
+    '2026-12-01': '2026-12-01.html',
+    '2026-12-02': '2026-12-02.html',
+    '2026-12-03': '2026-12-03.html',
+    '2026-12-04': '2026-12-04.html',
+    '2026-12-05': '2026-12-05.html',
+    '2026-12-06': '2026-12-06.html',
+    '2026-12-07': '2026-12-07.html',
+    '2026-12-08': 'index.html'
+  };
+  var MIN = { y: 2026, m: 10 };
+  var MAX = { y: 2026, m: 11 };
+  var panel = document.querySelector('.calendar-panel');
+  var grid = document.querySelector('.calendar-grid');
+  if (!panel || !grid) return;
+  var label = panel.querySelector('span');
+  var navBtns = panel.querySelector('div').querySelectorAll('button');
+  var prev = navBtns[0], next = navBtns[1];
+  var parts = PAGE.split('-');
+  var viewY = parseInt(parts[0], 10);
+  var viewM = parseInt(parts[1], 10) - 1;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function render() {
+    label.textContent = viewY + ' 年 ' + (viewM + 1) + ' 月';
+    [].slice.call(grid.querySelectorAll('button')).forEach(function (b) { b.parentNode.removeChild(b); });
+    var spans = grid.querySelectorAll('span');
+    for (var s = spans.length - 1; s >= 7; s--) spans[s].parentNode.removeChild(spans[s]);
+    var blanks = (new Date(Date.UTC(viewY, viewM, 1)).getUTCDay() + 6) % 7;
+    var days = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
+    var i;
+    for (i = 0; i < blanks; i++) grid.appendChild(document.createElement('span'));
+    for (var day = 1; day <= days; day++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(day);
+      var date = iso(viewY, viewM, day);
+      btn.setAttribute('data-date', date);
+      if (date === PAGE) {
+        btn.disabled = false;
+        btn.className = 'active';
+        btn.setAttribute('title', PAGE === '2026-12-08' ? '本期新刊' : '本页 ' + date);
+        btn.addEventListener('click', function (event) { event.preventDefault(); });
+      } else if (TARGETS[date]) {
+        btn.disabled = false;
+        btn.classList.remove('active');
+        btn.setAttribute('title', '打开 ' + date);
+        btn.addEventListener('click', (function (href) {
+          return function (event) {
+            event.preventDefault();
+            location.assign(href);
+          };
+        })(TARGETS[date]));
+      } else {
+        btn.disabled = true;
+        btn.classList.remove('active');
+      }
+      grid.appendChild(btn);
+    }
+    if (prev) prev.disabled = (viewY === MIN.y && viewM === MIN.m);
+    if (next) next.disabled = (viewY === MAX.y && viewM === MAX.m);
+  }
+  if (prev) prev.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MIN.y && viewM === MIN.m) return;
+    viewM -= 1;
+    if (viewM < 0) { viewM = 11; viewY -= 1; }
+    render();
+  });
+  if (next) next.addEventListener('click', function (event) {
+    event.preventDefault();
+    if (viewY === MAX.y && viewM === MAX.m) return;
+    viewM += 1;
+    if (viewM > 11) { viewM = 0; viewY += 1; }
+    render();
+  });
+  var note = panel.querySelector('p');
+  if (note) note.textContent = '可切换月份，查看已上线日期';
+  render();
+})();
+</script>
+</body>
+</html>
